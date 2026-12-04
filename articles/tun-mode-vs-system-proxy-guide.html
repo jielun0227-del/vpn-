@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TUN 虚拟网卡模式与系统代理深度科普：原理区别、终端/游戏加速配置与常见排障指南（2026） - 椰汁网络日志</title>
+    <!-- Open Graph & Twitter Cards -->
+    <meta property="og:site_name" content="椰汁网络日志">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="TUN 虚拟网卡模式与系统代理深度科普：原理区别、终端/游戏加速配置与常见排障指南（2026） - 椰汁网络日志">
+    <meta property="og:description" content="彻底讲清 Clash Verge Rev 与 Sing-box 中 TUN 虚拟网卡模式与传统系统代理（System Proxy）的本质区别：剖析为什么浏览器能翻墙但 Git、CMD、Steam 却连不上，附 Windows/macOS 开启 TUN 权限步骤、Fake-IP 防泄漏联动及网卡冲突排障清单。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TUN 虚拟网卡模式与系统代理深度科普：原理区别、终端/游戏加速配置与常见排障指南（2026） - 椰汁网络日志">
+    <meta name="twitter:description" content="彻底讲清 Clash Verge Rev 与 Sing-box 中 TUN 虚拟网卡模式与传统系统代理的本质区别，解决终端与游戏不走代理问题。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <meta name="description" content="彻底讲清 Clash Verge Rev 与 Sing-box 中 TUN 虚拟网卡模式与传统系统代理（System Proxy）的本质区别：剖析为什么浏览器能翻墙但 Git、CMD、Steam 却连不上，附 Windows/macOS 开启 TUN 权限步骤、Fake-IP 防泄漏联动及网卡冲突排障清单。">
+    <meta name="keywords" content="TUN模式, 系统代理, 虚拟网卡, Clash Verge, 终端代理, 游戏加速, Service Mode, Fake-IP">
+    <meta name="geo.region" content="CN" />
+    <meta name="geo.placename" content="China" />
+    <link rel="canonical" href="https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.8rem 0;
+            font-size: 0.92rem;
+            background: var(--bg-panel, rgba(15, 23, 42, 0.6));
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .custom-table th, .custom-table td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .custom-table th {
+            background: rgba(0, 150, 199, 0.15);
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .custom-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .info-card {
+            background: rgba(0, 150, 199, 0.08);
+            border-left: 4px solid var(--primary);
+            padding: 1.2rem;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+            color: var(--text-primary);
+        }
+        .info-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+
+    <!-- JSON-LD Structured Data for SEO & GEO -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "@id": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html#article",
+            "isPartOf": {
+                "@id": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html#webpage"
+            },
+            "headline": "TUN 虚拟网卡模式与系统代理深度科普：原理区别、终端/游戏加速配置与常见排障指南（2026）",
+            "description": "彻底讲清 Clash Verge Rev 与 Sing-box 中 TUN 虚拟网卡模式与传统系统代理的本质区别，解决 Git、终端与游戏客户端不走代理问题。",
+            "datePublished": "2026-12-05",
+            "dateModified": "2026-12-05",
+            "author": {
+                "@type": "Person",
+                "name": "椰汁评测组"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "椰汁网络日志",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://yzrztop.com/favicon.ico"
+                }
+            },
+            "mainEntityOfPage": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html"
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "首页",
+                    "item": "https://yzrztop.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "科学上网",
+                    "item": "https://yzrztop.com/articles.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "TUN 虚拟网卡模式与系统代理深度科普",
+                    "item": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html"
+                }
+            ]
+        }
+    ]
+}
+    </script>
+</head>
+<body>
+
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html" class="logo">
+                <span>椰汁网络日志</span><div class="logo-dot"></div>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu" id="nav-menu">
+                <a href="../index.html">网站首页</a>
+                <a href="../ranking.html">机场排行</a>
+                <a href="../tutorial.html">小白教程</a>
+                <a href="../articles.html" class="active">科学上网</a>
+                <a href="../contact.html">商务合作</a>
+                <a href="../share-guide.html">账号合租指南</a>
+                <a href="../links.html">友情链接</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主布局 -->
+    <div class="layout-wrapper">
+        <!-- 左侧文章详情 -->
+        <main class="main-content">
+            <article class="article-detail-box">
+                <header class="article-header">
+                    <h1>TUN 虚拟网卡模式与系统代理深度科普：原理区别、终端/游戏加速配置与常见排障指南（2026）</h1>
+                    <div class="article-meta">
+                        <span>📅 发布日期：2026-12-05</span>
+                        <span>🏷️ 分类：客户端进阶 / 网络知识库</span>
+                        <span>⏱️ 约 2000 字</span>
+                        <span>👤 作者：椰汁评测组</span>
+                    </div>
+                </header>
+
+                <section class="article-body">
+                    <div class="info-card">
+                        <h3>💡 为什么浏览器能科学上网，终端和游戏却连不上？</h3>
+                        <p>刚上手 <a href="clash-verge-guide.html">Clash Verge Rev</a> 或 Sing-box 的朋友，经常会遇到一个令人困惑的现象：浏览器打开 Google、YouTube 丝滑无比，但一打开 <strong>Git 命令行、Python pip、Docker、Telegram 桌面端或 Steam 联机游戏</strong>，却依然报错超时。根本原因在于你只开启了“系统代理”，而没有启用 <strong>TUN 虚拟网卡模式</strong>。</p>
+                    </div>
+
+                    <h2>一、 系统代理 vs TUN 虚拟网卡：本质区别在哪？</h2>
+
+                    <h3>1. 系统代理（System Proxy）：应用层的“礼貌告知”</h3>
+                    <p>开启系统代理，本质上只是在 Windows 注册表或 macOS 网络设置中写入了一个本地代理端口（例如 <code>127.0.0.1:7897</code>）：</p>
+                    <ul>
+                        <li><strong>工作方式：</strong>只有主动读取系统代理设置的程序（如 Chrome、Edge 等主流浏览器）才会把流量发给这个端口。</li>
+                        <li><strong>局限性：</strong>绝大多数命令行工具（PowerShell、Git、Node/npm）、游戏客户端、UWP 商店应用以及底层 UDP 流量默认都会直接无视系统代理，走原始网卡直连，导致加速失效甚至引发 <a href="dns-leak-protection.html">DNS 泄漏风险</a>。</li>
+                    </ul>
+
+                    <h3>2. TUN 模式（虚拟网卡）：网络层的“全局强制接管”</h3>
+                    <p>开启 TUN 模式后，代理客户端会在操作系统底层注册一张虚拟网络适配器（例如 <code>Meta</code> 或 <code>utun</code> 网卡），并接管系统的默认路由表：</p>
+                    <ul>
+                        <li><strong>工作方式：</strong>电脑上<strong>所有软件</strong>发出的 TCP、UDP 和 ICMP 数据包，无论软件本身支不支持代理设置，都会在离开网卡前被强制拦截并送入代理内核，再由 <a href="global-vs-rule-mode.html">规则模式（Rule）</a> 决定直连还是走专线节点。</li>
+                        <li><strong>核心优势：</strong>真正实现终端命令行、游戏联机、AI 编程 IDE 无缝全局分流，同时配合 Fake-IP 彻底杜绝本地 DNS 泄漏。</li>
+                    </ul>
+
+                    <h2>二、 核心维度对比一览表</h2>
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>对比项</th>
+                                <th>系统代理 (System Proxy)</th>
+                                <th>TUN 虚拟网卡模式</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>工作层级</strong></td>
+                                <td>应用层（HTTP / SOCKS5）</td>
+                                <td>网络层（IP 报文级接管）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>接管范围</strong></td>
+                                <td>仅支持系统代理的浏览器与部分软件</td>
+                                <td>全系统所有进程（含终端、游戏、UDP）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>UDP 与游戏支持</strong></td>
+                                <td>极弱（无法接管大多数游戏 UDP）</td>
+                                <td>完美支持（配合原生 UDP 节点）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>权限要求</strong></td>
+                                <td>普通用户权限即可开关</td>
+                                <td>需要管理员权限或安装服务模式（Service Mode）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DNS 防泄漏能力</strong></td>
+                                <td>弱（非代理软件易偷跑明文 DNS）</td>
+                                <td>极强（联动 Fake-IP 拦截所有 53 端口请求）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>三、 Windows 与 macOS 正确开启 TUN 模式步骤</h2>
+
+                    <h3>Windows 端（以 Clash Verge Rev 为例）</h3>
+                    <ol>
+                        <li><strong>安装服务模式避免每次右键管理员：</strong>打开 Clash Verge Rev，进入左侧<strong>【设置】</strong>，找到<strong>【服务模式 (Service Mode)】</strong>，点击右侧<strong>【安装】</strong>（需在 UAC 弹窗点击“是”）。</li>
+                        <li>等待服务模式图标变绿后，直接点亮上方的<strong>【虚拟网卡模式 (TUN Mode)】</strong>开关即可。</li>
+                        <li><strong>小技巧：</strong>开启 TUN 模式后，建议关闭【系统代理】开关，避免双重代理引发部分本地开发端口（如 <code>localhost</code>）异常。</li>
+                    </ol>
+
+                    <h3>macOS 端</h3>
+                    <ol>
+                        <li>在 Clash Verge Rev 设置中开启<strong>【TUN 模式】</strong>，系统会弹出授权提示要求输入开机密码以授予内核权限。</li>
+                        <li>授权完成后，虚拟网卡 <code>utun</code> 自动接管全机流量，终端无需再手动配置环境变量。</li>
+                    </ol>
+
+                    <h2>四、 开启 TUN 模式后的常见排障清单</h2>
+                    <ol>
+                        <li><strong>局域网设备（打印机、NAS、路由器后台）无法访问：</strong>检查配置中 <code>auto-route</code> 与局域网跳过规则是否生效，确保 <code>192.168.0.0/16</code>、<code>10.0.0.0/8</code> 处于 <code>DIRECT</code> 直连列表。</li>
+                        <li><strong>与公司内网 VPN 冲突：</strong>同时开启公司 SSL VPN（如 EasyConnect、GlobalProtect）与 TUN 模式会产生路由表冲突。使用公司内网 VPN 时，请临时关闭 TUN 模式，改回系统代理即可。</li>
+                        <li><strong>关闭客户端后电脑彻底断网：</strong>通常是因为异常强制杀进程导致虚拟网卡路由未清理。重新打开 Clash Verge 正常关闭一次 TUN 开关即可恢复；若仍超时可查阅 <a href="airport-node-timeout-troubleshooting-2026.html">节点全红与断流排查指南</a>。</li>
+                    </ol>
+
+                    <!-- 引用与反向链接生成器 -->
+                    <div class="article-share-box" style="margin: 2.5rem 0; padding: 1.5rem; background: rgba(0, 150, 199, 0.04); border: 1px solid var(--border-color); border-radius: 10px;">
+                        <h4 style="margin-bottom: 0.8rem; font-size: 1rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                            引用本文与反向链接 (Cite & Backlink)
+                        </h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6;">
+                            欢迎各大技术博客、科技媒体与开发者社区引用本文内容！复制下方 HTML 或 Markdown 代码可在您的站点上直接建立回链：
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+                            <label style="font-size: 0.8rem; color: var(--text-muted);">Markdown 格式引用代码：</label>
+                            <input type="text" readonly value="[TUN 虚拟网卡模式与系统代理深度科普：原理区别与配置排障指南（2026）](https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html)" onclick="this.select()" style="width: 100%; padding: 0.5rem 0.8rem; font-size: 0.82rem; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: var(--primary); font-family: monospace;">
+                            <label style="font-size: 0.8rem; color: var(--text-muted);">HTML 格式引用代码：</label>
+                            <input type="text" readonly value='<a href="https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html" target="_blank" title="TUN 虚拟网卡模式与系统代理深度科普 - 椰汁网络日志">TUN 虚拟网卡模式与系统代理深度科普</a>' onclick="this.select()" style="width: 100%; padding: 0.5rem 0.8rem; font-size: 0.82rem; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: var(--primary); font-family: monospace;">
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <!-- 右侧侧边栏 -->
+        <aside class="sidebar">
+            <div class="widget">
+                <h3 class="widget-title">⚙️ 相关技术推荐</h3>
+                <ul class="widget-links">
+                    <li><a href="dns-leak-protection.html">DNS 泄漏与污染终极防御指南</a></li>
+                    <li><a href="hysteria2-vs-tuic-vs-reality-2026.html">Hysteria2 vs TUIC vs Reality 横评</a></li>
+                    <li><a href="clash-verge-guide.html">Clash Verge Rev 客户端配置教程</a></li>
+                    <li><a href="global-vs-rule-mode.html">全局模式与规则模式区别解析</a></li>
+                    <li><a href="airport-node-timeout-troubleshooting-2026.html">机场节点全 Timeout 全面排障</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <span>椰汁网络日志</span><div class="logo-dot"></div>
+                </a>
+                <p>致力于提供2026年最新、最客观的代理服务与机场推荐，普及网络协议常识，帮助用户安全无障碍地浏览全球互联网资源。</p>
+            </div>
+            <div class="footer-nav-col">
+                <h4>客户端快速入口</h4>
+                <a href="../tutorial.html#windows">Clash Verge (Win)</a>
+                <a href="../tutorial.html#macos">Clash Verge (Mac)</a>
+                <a href="../tutorial.html#android">ClashMeta (Android)</a>
+            </div>
+            <div class="footer-nav-col">
+                <h4>站内专题</h4>
+                <a href="../ranking.html">机场月销排行</a>
+                <a href="../articles.html">科学上网专题</a>
+                <a href="../contact.html">商务合作</a>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2026 椰汁网络日志. All Rights Reserved. 推荐节点仅限用于正规跨境科研与外贸办公。</p>
+            <div class="footer-tech-info">
+                CORE STATUS: <span>ONLINE</span> | NETWORK: <span>TUN / FAKE-IP / RULE</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 脚本引用 -->
+    <script src="../js/canvas-bg.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>
