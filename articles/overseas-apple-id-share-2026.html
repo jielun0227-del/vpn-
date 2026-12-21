@@ -2,505 +2,157 @@
 <html lang="zh-CN">
 <head>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>海外 Apple ID 账号密码实时共享与使用教程 (2026最新) - 椰汁网络日志</title>
-    <!-- Open Graph & Twitter Cards -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>共享 Apple ID 风险剖析、异常登录排查与 iPhone 设备保护指南 - 椰汁网络日志</title>
     <meta property="og:site_name" content="椰汁网络日志">
     <meta property="og:locale" content="zh_CN">
-    <meta property="og:title" content="海外 Apple ID 账号密码实时共享与使用教程 (2026最新) - 椰汁网络日志">
-    <meta property="og:description" content="2026最新海外 Apple ID 免验证免费共享账号列表，涵盖美区、韩区及多国区 App Store 账号。手把手教你如何安全登录 App Store 下载 Shadowrocket 小火箭、Quantumult X 及 Sing-box 客户端，避开防锁机陷阱与二步验证拦截。">
+    <meta property="og:title" content="共享 Apple ID 风险剖析、异常登录排查与 iPhone 设备保护指南 - 椰汁网络日志">
+    <meta property="og:description" content="深入分析第三方公开共享 Apple ID 引发的 iCloud 激活锁、设备远程抹除与账号异常登录风险，提供误登补救步骤、双重认证核查清单与苹果官方账号恢复途径。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://yzrztop.com/articles/overseas-apple-id-share-2026">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="海外 Apple ID 账号密码实时共享与使用教程 (2026最新) - 椰汁网络日志">
-    <meta name="twitter:description" content="2026最新海外 Apple ID 免验证免费共享账号列表，涵盖美区、韩区及多国区 App Store 账号。手把手教你如何安全登录 App Store 下载 Shadowrocket 小火箭、Quantumult X 及 Sing-box 客户端，避开防锁机陷阱与二步验证拦截。">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <meta name="description" content="2026最新海外 Apple ID 免验证免费共享账号列表，涵盖美区、韩区及多国区 App Store 账号。手把手教你如何安全登录 App Store 下载 Shadowrocket 小火箭、Quantumult X 及 Sing-box 客户端，避开防锁机陷阱与二步验证拦截。">
-    <meta name="keywords" content="海外Apple ID, 美区Apple ID, 免费苹果账号, 苹果ID共享, 小火箭下载, App Store切换">
-    <meta name="geo.region" content="CN" />
-    <meta name="geo.placename" content="China" />
+    <meta name="description" content="深入分析第三方公开共享 Apple ID 引发的 iCloud 激活锁、设备远程抹除与账号异常登录风险，提供误登补救步骤、双重认证核查清单与苹果官方账号恢复途径。">
+    <meta name="keywords" content="共享 Apple ID 风险, iCloud 激活锁, 异常登录排查, iPhone 设备保护, 苹果账号安全">
     <link rel="canonical" href="https://yzrztop.com/articles/overseas-apple-id-share-2026">
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .account-table-wrapper {
-            overflow-x: auto;
-            margin: 1.5rem 0;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-        }
-        .account-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.92rem;
-            text-align: left;
-        }
-        .account-table th {
-            background: rgba(0, 150, 199, 0.12);
-            color: var(--primary);
-            padding: 0.8rem 1rem;
-            font-weight: 700;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .account-table td {
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-primary);
-        }
-        .account-table tr:nth-child(even) {
-            background: rgba(255, 255, 255, 0.02);
-        }
-        .account-table tr:hover {
-            background: rgba(0, 150, 199, 0.05);
-        }
-        .account-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            background: rgba(16, 185, 129, 0.15);
-            color: #10b981;
-        }
-        .copy-code {
-            font-family: var(--font-code);
-            background: rgba(0, 0, 0, 0.3);
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            color: var(--primary);
-            user-select: all;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .warning-box {
-            background: rgba(239, 68, 68, 0.06);
-            border-left: 4px solid var(--accent-red);
-            padding: 1.2rem;
-            border-radius: 6px;
-            margin: 1.5rem 0;
-            color: var(--text-primary);
-        }
-        .warning-box h3 {
-            margin-top: 0;
-            color: var(--accent-red);
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .step-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 1.2rem;
-            margin-bottom: 1rem;
-        }
-        .step-card h4 {
-            margin: 0 0 0.5rem 0;
-            color: var(--primary);
-            font-size: 1rem;
-        }
-    </style>
-    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "BlogPosting",
-            "headline": "海外 Apple ID 账号密码实时共享与使用教程 (2026最新)",
-            "datePublished": "2026-09-23",
-            "dateModified": "2026-09-23",
-            "description": "2026最新海外 Apple ID 免验证免费共享账号列表，涵盖美区、韩区及多国区 App Store 账号。手把手教你如何安全登录 App Store 下载 Shadowrocket 小火箭、Quantumult X 及 Sing-box 客户端，避开防锁机陷阱与二步验证拦截。",
-            "author": {
-                "@type": "Person",
-                "name": "椰汁评测组"
-            },
-            "publisher": {
-                "@type": "Organization",
-                "name": "椰汁网络日志",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://yzrztop.com/favicon.ico"
-                }
-            },
-            "mainEntityOfPage": "https://yzrztop.com/articles/overseas-apple-id-share-2026",
-            "@id": "https://yzrztop.com/articles/overseas-apple-id-share-2026#article"
-        }
-    ]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://yzrztop.com/articles/overseas-apple-id-share-2026#article",
+      "headline": "共享 Apple ID 风险剖析、异常登录排查与 iPhone 设备保护指南",
+      "description": "剖析公开共享 Apple ID 带来的 iCloud 激活锁与隐私泄露风险，给出异常登录排查与设备保护操作流程。",
+      "datePublished": "2026-09-23",
+      "dateModified": "2026-12-21",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Organization", "name": "椰汁网络日志" },
+      "publisher": { "@type": "Organization", "name": "椰汁网络日志", "url": "https://yzrztop.com/" },
+      "mainEntityOfPage": "https://yzrztop.com/articles/overseas-apple-id-share-2026"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://yzrztop.com/" },
+        { "@type": "ListItem", "position": 2, "name": "科学上网", "item": "https://yzrztop.com/articles" },
+        { "@type": "ListItem", "position": 3, "name": "共享 Apple ID 风险与设备保护指南", "item": "https://yzrztop.com/articles/overseas-apple-id-share-2026" }
+      ]
+    }
+  ]
 }
     </script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 </head>
-<body>
+<body class="v7-theme">
 
-    <!-- 顶部导航栏 -->
-    <header class="header">
+    <header class="header v7-header">
         <nav class="nav-container">
             <a href="../" class="logo">
                 <span>椰汁网络日志</span><div class="logo-dot"></div>
             </a>
-            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="menu-toggle" id="menu-toggle" aria-label="切换导航菜单">
+                <span></span><span></span><span></span>
             </button>
             <div class="nav-menu" id="nav-menu">
                 <a href="../">网站首页</a>
+                <a href="shadowrocket-guide">小火箭教程</a>
                 <a href="../ranking">机场排行</a>
                 <a href="../tutorial">小白教程</a>
                 <a href="../articles" class="active">科学上网</a>
-                <a href="../contact">商务合作</a>
                 <a href="../share-guide">账号合租指南</a>
-                <a href="../links">友情链接</a>
+                <a href="../contact">商务合作</a>
+                <a href="../links">技术资源</a>
             </div>
         </nav>
     </header>
 
-    <!-- 主布局 -->
     <div class="layout-wrapper">
         <main class="main-content">
             <article class="article-detail-box">
                 <header class="article-header">
-                    <h1>海外 Apple ID 账号密码实时共享与全区免封防锁教程 (2026最新)</h1>
+                    <h1>共享 Apple ID 风险剖析、异常登录排查与 iPhone 设备保护指南</h1>
                     <div class="article-meta">
-                        <span>📅 发布日期：2026-09-23</span>
-                        <span>🏷️ 分类：苹果iOS</span>
-                        <span>👤 作者：椰汁评测组</span>
+                        <span>发布日期：2026-09-23</span>
+                        <span>更新日期：2026-12-21</span>
+                        <span>分类：账户安全与风险防护</span>
+                        <span>作者：椰汁网络日志</span>
                     </div>
                 </header>
 
                 <section class="article-body">
-                    <p>对于 iOS 用户而言，在使用 iPhone 或 iPad 体验全球优质应用（如 TikTok、ChatGPT 官方客户端、Shadowrocket 小火箭、Sing-box 等）时，常常面临 App Store 区域限制的难题。由于自行注册外区账号需要准备境外地址信息、支付方式以及环境伪装，门槛相对较高，因此使用**免费共享的海外地区 Apple ID 账号**是最快捷的替代方案。</p>
-                    
-                    <p>为了帮助大家高效、安全地获取外区 App，椰汁评测组整理了最新的免费共享 Apple ID 账号与密码，并为您梳理了一套全方位的安全防锁避坑指引。</p>
-
-                    <div class="warning-box">
-                        <h3>🚨 最高安全警示：严禁登录系统设置 (iCloud)！</h3>
-                        <p>共享 Apple ID <strong>仅限且只能在 App Store (应用商店)</strong> 中登录用于下载免费软件。<strong>绝对禁止在 iPhone / iPad 的【设置 ➔ iCloud】中登录公共账号！</strong>公共账号多人使用，一旦触发风控导致锁定，登录了设置的设备将面临激活锁锁死（变成砖头）且无法解封的风险！</p>
+                    <div class="v7-disclosure-banner">
+                        <strong>安全提示：</strong>本站不提供任何公开共享 Apple ID 账号、密码或验证码。任何声称共享账号“长期可用、绝不封号”的宣传均缺乏可靠保障，切勿在主力设备上冒险登录他人控制的 Apple 账户。
                     </div>
 
-                    <h2>🔑 最新海外公共 Apple ID 共享账号列表</h2>
-                    <p>下方账号均已激活商店下载权限，建议点击账号或密码框全选复制后直接粘贴登录：</p>
-
-                    <h3>1. 🇺🇸 美区 Apple ID 共享列表</h3>
-                    <div class="account-table-wrapper">
-                        <table class="account-table">
-                            <thead>
-                                <tr>
-                                    <th>序号</th>
-                                    <th>状态</th>
-                                    <th>地区</th>
-                                    <th>共享账号 (Apple ID)</th>
-                                    <th>密码</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>01</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13912911183@163.com</span></td>
-                                    <td><span class="copy-code">eq1yn9gRpF</span></td>
-                                </tr>
-                                <tr>
-                                    <td>02</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13955617626@163.com</span></td>
-                                    <td><span class="copy-code">DnXGAyP8ph</span></td>
-                                </tr>
-                                <tr>
-                                    <td>03</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">18622662562@163.com</span></td>
-                                    <td><span class="copy-code">Q7HhFH16DU</span></td>
-                                </tr>
-                                <tr>
-                                    <td>04</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">15802630166@163.com</span></td>
-                                    <td><span class="copy-code">t45hkPeg8S</span></td>
-                                </tr>
-                                <tr>
-                                    <td>05</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13573305199@163.com</span></td>
-                                    <td><span class="copy-code">65ngetc7AN</span></td>
-                                </tr>
-                                <tr>
-                                    <td>06</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">1907792275@qq.com</span></td>
-                                    <td><span class="copy-code">uUhPn5GgrV</span></td>
-                                </tr>
-                                <tr>
-                                    <td>07</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13854677020@163.com</span></td>
-                                    <td><span class="copy-code">Ar1sK4c56w</span></td>
-                                </tr>
-                                <tr>
-                                    <td>08</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">18270828551@163.com</span></td>
-                                    <td><span class="copy-code">PG8HZuheNn</span></td>
-                                </tr>
-                                <tr>
-                                    <td>09</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13819192265@163.com</span></td>
-                                    <td><span class="copy-code">kZubhx3Ua3</span></td>
-                                </tr>
-                                <tr>
-                                    <td>10</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">18235265599@163.com</span></td>
-                                    <td><span class="copy-code">KtmUVVf28h</span></td>
-                                </tr>
-                                <tr>
-                                    <td>11</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13890266156@163.com</span></td>
-                                    <td><span class="copy-code">w7Z6EZMgzx</span></td>
-                                </tr>
-                                <tr>
-                                    <td>12</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">18604675215@163.com</span></td>
-                                    <td><span class="copy-code">Q357AtRwHQ</span></td>
-                                </tr>
-                                <tr>
-                                    <td>13</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">1365754042@qq.com</span></td>
-                                    <td><span class="copy-code">s3phFxRQP3</span></td>
-                                </tr>
-                                <tr>
-                                    <td>14</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13572257623@163.com</span></td>
-                                    <td><span class="copy-code">UG9TNbHvw7</span></td>
-                                </tr>
-                                <tr>
-                                    <td>15</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">18658062088@163.com</span></td>
-                                    <td><span class="copy-code">A2Z1YVQhQ1</span></td>
-                                </tr>
-                                <tr>
-                                    <td>16</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">15830449653@163.com</span></td>
-                                    <td><span class="copy-code">Wg16mZbKGp</span></td>
-                                </tr>
-                                <tr>
-                                    <td>17</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13512904429@163.com</span></td>
-                                    <td><span class="copy-code">cU6APhcMeE</span></td>
-                                </tr>
-                                <tr>
-                                    <td>18</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13941805960@163.com</span></td>
-                                    <td><span class="copy-code">mcj8g7rYbz</span></td>
-                                </tr>
-                                <tr>
-                                    <td>19</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13436507280@163.com</span></td>
-                                    <td><span class="copy-code">qctadDa8Wh</span></td>
-                                </tr>
-                                <tr>
-                                    <td>20</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13857750360@163.com</span></td>
-                                    <td><span class="copy-code">etEZQ72a8b</span></td>
-                                </tr>
-                                <tr>
-                                    <td>21</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13814142777@163.com</span></td>
-                                    <td><span class="copy-code">jcSRKuQPk2</span></td>
-                                </tr>
-                                <tr>
-                                    <td>22</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">13592914548@163.com</span></td>
-                                    <td><span class="copy-code">ZJ1MdSQQrX</span></td>
-                                </tr>
-                                <tr>
-                                    <td>23</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">15215187621@163.com</span></td>
-                                    <td><span class="copy-code">zRK3w4qCWY</span></td>
-                                </tr>
-                                <tr>
-                                    <td>24</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">17709883200@163.com</span></td>
-                                    <td><span class="copy-code">4BNgHPDdv6</span></td>
-                                </tr>
-                                <tr>
-                                    <td>25</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">18095074597@163.com</span></td>
-                                    <td><span class="copy-code">CZt63VR35z</span></td>
-                                </tr>
-                                <tr>
-                                    <td>26</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">ShannonWells76391@outlook.com</span></td>
-                                    <td><span class="copy-code">NRAWwfwD2K</span></td>
-                                </tr>
-                                <tr>
-                                    <td>27</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>美区</td>
-                                    <td><span class="copy-code">WilliamPacheco71269d@outlook.com</span></td>
-                                    <td><span class="copy-code">S48cQPJecF</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <h3>2. 🇰🇷 韩国与其它大区公共账号</h3>
-                    <div class="account-table-wrapper">
-                        <table class="account-table">
-                            <thead>
-                                <tr>
-                                    <th>序号</th>
-                                    <th>状态</th>
-                                    <th>地区</th>
-                                    <th>共享账号 (Apple ID)</th>
-                                    <th>密码</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>01</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>🇰🇷 韩国区</td>
-                                    <td><span class="copy-code">JoelWoodrqu@outlook.com</span></td>
-                                    <td><span class="copy-code">ENg2qnX7RM</span></td>
-                                </tr>
-                                <tr>
-                                    <td>02</td>
-                                    <td><span class="account-badge">✓ 正常</span></td>
-                                    <td>🇨🇳 中国大陆</td>
-                                    <td><span class="copy-code">LettaSox6961@outlook.com</span></td>
-                                    <td><span class="copy-code">Zt5emT7e12</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <h2>📖 正确的 App Store 登录与操作规范</h2>
-                    <p>请仔细参照下方分步指南完成登录，避免由于误操作触发安全验证：</p>
-
-                    <div class="step-card">
-                        <h4>第 1 步：打开 App Store 商店</h4>
-                        <p>在桌面找到蓝色 A 字图标的 <strong>App Store</strong>，点击右上角的个人头像图标进入账户管理界面。</p>
-                    </div>
-
-                    <div class="step-card">
-                        <h4>第 2 步：登出已有账号</h4>
-                        <p>将页面拉到最底端，点击红色的 <strong>“退出登录 / Sign Out”</strong>，清空当前商店已登录的国区账号。</p>
-                    </div>
-
-                    <div class="step-card">
-                        <h4>第 3 步：输入共享账号密码</h4>
-                        <p>滑回页面顶部，将上方表格中复制的账号与密码分别粘贴至 Apple ID 与 Password 框中，点击“登录”。</p>
-                    </div>
-
-                    <div class="step-card">
-                        <h4>第 4 步：跳过双重认证 (关键避坑)</h4>
-                        <p>登录时若弹出“Apple ID 安全”或“开启双重认证”对话框，<strong>千万不要点击继续绑定手机号</strong>！请点击 <strong>“其他选项” ➔ “不升级”</strong>，即可安全直接进入商店界面。</p>
-                    </div>
-
-                    <div class="step-card">
-                        <h4>第 5 步：搜寻下载并即刻退出</h4>
-                        <p>商店语言自动切换为英文后，在搜索栏搜寻您所需的应用（如 Sing-box、Shadowrocket 等）进行下载。<strong>下载完成后，请务必第一时间再次点击右上角头像下拉至底部退出登录</strong>，恢复您个人的账户使用。</p>
-                    </div>
-
-                    <h2>❓ 常见登录异常解答</h2>
+                    <h2>一、iCloud 激活锁是如何触发的？</h2>
+                    <p>许多用户分不清 <strong>App Store 媒体与购买项目</strong> 和 <strong>系统设置 iCloud</strong> 的区别：</p>
                     <ul>
-                        <li><strong>登录提示“密码错误”或“锁定”？</strong><br>由于公共账号使用频次极高，个别账号可能被他人多次输错密码导致暂时锁定。遇到此类情况请无需着急，直接切换尝试列表中的其他备用账号即可。</li>
-                        <li><strong>无法搜索到某些付费软件？</strong><br>免费共享账号主要用于下载免费客户端（如 Sing-box）。若您需要下载 Shadowrocket（小火箭，需 2.99 刀），建议自行注册美区账号或购买已购小火箭的独享账户。</li>
-                        <li><strong>如何拥有永久不失效的专属美区账号？</strong><br>建议查阅我们的 <a href="../tutorial#ios">iOS 客户端导入与美区注册教程</a>，手把手教您零成本自主注册独立美区 ID。</li>
+                        <li><strong>系统设置（iCloud）一旦登录他人账号：</strong>该账号默认自动开启「查找我的 iPhone（Find My）」权限。账号实际控制者可以在网页端随时将您的手机标记为“丢失模式”或直接远程抹除数据，重启后设备将被锁死在激活锁界面。</li>
+                        <li><strong>数据同步泄露风险：</strong>误登系统 iCloud 后，本机通讯录、备忘录、相册与浏览器书签可能被后台静默上传至对方云空间。</li>
                     </ul>
 
-                </section>
+                    <h2>二、日常异常登录排查清单</h2>
+                    <ol>
+                        <li><strong>检查已登录设备列表：</strong>打开 iPhone「设置」→ 顶部本人姓名，向下滑动查看全部绑定设备，如发现陌生设备立即点击移除并修改密码。</li>
+                        <li><strong>警惕不明双重认证弹窗：</strong>如果并未主动登录，屏幕突然弹出异地登录请求与 6 位验证码提示，必须果断点击<strong>「不允许」</strong>，并在第一时间更换 Apple ID 密码。</li>
+                        <li><strong>定期核对 App Store 登录状态：</strong>打开 App Store 点击右上角头像，确认当前登录的账号为您本人的邮箱，避免长期遗留异常账户。</li>
+                    </ol>
 
+                    <h2>三、万一误在系统设置登录他人账号如何补救？</h2>
+                    <ol>
+                        <li><strong>第一时间断开网络（开启飞行模式）</strong>，阻止远程锁机指令即时下发；</li>
+                        <li>尝试在离线状态下导出重要照片与资料至本地电脑备份；</li>
+                        <li>如仍可正常退出，立即在「设置」中退出该账号并关闭“查找”；若已被远程锁定，切勿向陌生勒索者转账，应携带<strong>正规购机发票、包装盒序列号与个人身份证明</strong>联系苹果官方技术支持申请激活锁申诉。</li>
+                    </ol>
+
+                    <p style="font-size:0.9rem;color:#475569;">如需从零注册属于本人的美区账号并正版购买应用，请参考：<a href="free-apple-id" style="color:#0284C7;font-weight:700;">个人美区 Apple ID 注册、正版购买与重新下载教程</a>。</p>
+                </section>
             </article>
         </main>
 
         <aside class="sidebar">
             <div class="widget">
-                <h3 class="widget-title">⚙️ 相关推荐</h3>
+                <h3 class="widget-title">安全与排障导航</h3>
                 <ul class="widget-links">
-                    <li><a href="shadowrocket-guide">小火箭配置使用教程</a></li>
-                    <li><a href="free-apple-id">美区 Apple ID 注册教程</a></li>
-                    <li><a href="../tutorial">iOS 客户端导入指南</a></li>
+                    <li><a href="free-apple-id">个人美区 Apple ID 注册与正版购买教程</a></li>
+                    <li><a href="shadowrocket-guide">Shadowrocket (小火箭) 下载与配置教程</a></li>
+                    <li><a href="subscription-security">订阅链接安全防范指南</a></li>
+                    <li><a href="dns-leak-protection">DNS 泄漏与污染防御指南</a></li>
                 </ul>
             </div>
         </aside>
     </div>
 
-    <!-- 页脚 -->
-    <footer class="footer">
+    <footer class="footer v7-footer">
         <div class="footer-inner">
             <div class="footer-brand">
                 <a href="../" class="logo">
                     <span>椰汁网络日志</span><div class="logo-dot"></div>
                 </a>
-                <p>致力于提供2026年最新、最客观的代理服务与机场推荐，普及网络协议常识，帮助用户安全无障碍地浏览全球互联网资源。</p>
+                <p>聚焦小火箭与 Clash 客户端配置、节点排障与常见套餐对比的长期中文技术博客。</p>
             </div>
             <div class="footer-nav-col">
-                <h4>客户端下载</h4>
-                <a href="../tutorial#windows">Clash Verge (Win)</a>
-                <a href="../tutorial#macos">Clash Verge (Mac)</a>
-                <a href="../tutorial#android">Clash for Android</a>
+                <h4>核心导航</h4>
+                <a href="../">网站首页</a>
+                <a href="shadowrocket-guide">小火箭教程</a>
+                <a href="../ranking">机场排行</a>
+                <a href="../tutorial">小白教程</a>
             </div>
             <div class="footer-nav-col">
-                <h4>支持与合作</h4>
-                <a href="../contact">商务对接</a>
+                <h4>支持与合规</h4>
+                <a href="../articles">科学上网专栏</a>
+                <a href="../links">技术资源</a>
+                <a href="../contact">商务合作与勘误</a>
             </div>
         </div>
         <div class="footer-copyright">
-            <p>&copy; 2026 椰汁网络日志. All Rights Reserved. 推荐节点仅限用于正规跨境科研与外贸办公。</p>
+            <p>&copy; 2026 椰汁网络日志 (yzrztop.com). All Rights Reserved.</p>
         </div>
     </footer>
 
-    <script src="../js/canvas-bg.js"></script>
     <script src="../js/app.js"></script>
 </body>
 </html>

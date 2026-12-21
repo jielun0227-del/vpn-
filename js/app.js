@@ -454,3 +454,71 @@ async function runSpeedTest() {
     statusText.innerText = 'SYS IDLE';
     testingInProgress = false;
 }
+
+// 优惠码生命周期保护（显式 UTC 保守停止推荐时间，避免无时区字符串交给 new Date()；长开页面与切回后台实时重判）
+(function () {
+    function parseStrictUtcIso(isoStr) {
+        if (!isoStr || !/Z$/.test(isoStr)) return NaN;
+        const m = isoStr.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z$/);
+        if (!m) return NaN;
+        return Date.UTC(
+            Number(m[1]), Number(m[2]) - 1, Number(m[3]),
+            Number(m[4]), Number(m[5]), Number(m[6])
+        );
+    }
+
+    function evaluateCoupons() {
+        const nowMs = (typeof window.__YZ_TEST_NOW_MS === 'number') ? window.__YZ_TEST_NOW_MS : Date.now();
+        document.querySelectorAll('[data-coupon-cutoff-utc]').forEach((box) => {
+            const cutoffMs = parseStrictUtcIso(box.getAttribute('data-coupon-cutoff-utc'));
+            const noscriptEl = box.querySelector('.coupon-noscript-box');
+            const activeEl = box.querySelector('.coupon-active-box');
+            const expiredEl = box.querySelector('.v7-coupon-expired');
+            if (Number.isNaN(cutoffMs)) {
+                // 解析失败时保守回退至静态提示，不展示有效优惠
+                if (activeEl) activeEl.style.display = 'none';
+                if (expiredEl) expiredEl.style.display = 'none';
+                if (noscriptEl) noscriptEl.style.display = 'block';
+                return;
+            }
+            if (noscriptEl) noscriptEl.style.display = 'none';
+            if (nowMs <= cutoffMs) {
+                if (activeEl) {
+                    activeEl.style.display = box.classList.contains('v7-coupon-row') ? 'flex' : 'block';
+                }
+                if (expiredEl) expiredEl.style.display = 'none';
+            } else {
+                if (activeEl) activeEl.style.display = 'none';
+                if (expiredEl) expiredEl.style.display = 'block';
+            }
+        });
+    }
+
+    window.__yzEvaluateCoupons = evaluateCoupons;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        evaluateCoupons();
+        document.querySelectorAll('.v7-coupon-btn[data-code]').forEach((btn) => {
+            if (btn.dataset.boundCopy) return;
+            btn.dataset.boundCopy = '1';
+            btn.addEventListener('click', () => {
+                const code = btn.getAttribute('data-code');
+                if (!code) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(code).then(() => {
+                        const orig = btn.textContent;
+                        btn.textContent = '已复制';
+                        setTimeout(() => { btn.textContent = orig; }, 1600);
+                    }).catch(() => {});
+                }
+            });
+        });
+        setInterval(evaluateCoupons, 60000);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) evaluateCoupons();
+    });
+    window.addEventListener('focus', evaluateCoupons);
+    window.addEventListener('pageshow', evaluateCoupons);
+})();

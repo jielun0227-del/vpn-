@@ -11,7 +11,7 @@
     <meta property="og:title" content="TUN 虚拟网卡模式与系统代理深度科普：原理区别、终端/游戏加速配置与常见排障指南（2026） - 椰汁网络日志">
     <meta property="og:description" content="彻底讲清 Clash Verge Rev 与 Sing-box 中 TUN 虚拟网卡模式与传统系统代理（System Proxy）的本质区别：剖析为什么浏览器能翻墙但 Git、CMD、Steam 却连不上，附 Windows/macOS 开启 TUN 权限步骤、Fake-IP 防泄漏联动及网卡冲突排障清单。">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html">
+    <meta property="og:url" content="https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="TUN 虚拟网卡模式与系统代理深度科普：原理区别、终端/游戏加速配置与常见排障指南（2026） - 椰汁网络日志">
     <meta name="twitter:description" content="彻底讲清 Clash Verge Rev 与 Sing-box 中 TUN 虚拟网卡模式与传统系统代理的本质区别，解决终端与游戏不走代理问题。">
@@ -22,7 +22,7 @@
     <meta name="keywords" content="TUN模式, 系统代理, 虚拟网卡, Clash Verge, 终端代理, 游戏加速, Service Mode, Fake-IP">
     <meta name="geo.region" content="CN" />
     <meta name="geo.placename" content="China" />
-    <link rel="canonical" href="https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html">
+    <link rel="canonical" href="https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide">
     <link rel="stylesheet" href="../css/style.css">
 
     <style>
@@ -74,9 +74,9 @@
     "@graph": [
         {
             "@type": "BlogPosting",
-            "@id": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html#article",
+            "@id": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide#article",
             "isPartOf": {
-                "@id": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html#webpage"
+                "@id": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide#webpage"
             },
             "headline": "TUN 虚拟网卡模式与系统代理深度科普：原理区别、终端/游戏加速配置与常见排障指南（2026）",
             "description": "彻底讲清 Clash Verge Rev 与 Sing-box 中 TUN 虚拟网卡模式与传统系统代理的本质区别，解决 Git、终端与游戏客户端不走代理问题。",
@@ -94,7 +94,7 @@
                     "url": "https://yzrztop.com/favicon.ico"
                 }
             },
-            "mainEntityOfPage": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html"
+            "mainEntityOfPage": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide"
         },
         {
             "@type": "BreadcrumbList",
@@ -109,19 +109,22 @@
                     "@type": "ListItem",
                     "position": 2,
                     "name": "科学上网",
-                    "item": "https://yzrztop.com/articles.html"
+                    "item": "https://yzrztop.com/articles"
                 },
                 {
                     "@type": "ListItem",
                     "position": 3,
                     "name": "TUN 虚拟网卡模式与系统代理深度科普",
-                    "item": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html"
+                    "item": "https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide"
                 }
             ]
         }
     ]
 }
     </script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 </head>
 <body>
 
@@ -258,7 +261,7 @@
                             <label style="font-size: 0.8rem; color: var(--text-muted);">Markdown 格式引用代码：</label>
                             <input type="text" readonly value="[TUN 虚拟网卡模式与系统代理深度科普：原理区别与配置排障指南（2026）](https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html)" onclick="this.select()" style="width: 100%; padding: 0.5rem 0.8rem; font-size: 0.82rem; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: var(--primary); font-family: monospace;">
                             <label style="font-size: 0.8rem; color: var(--text-muted);">HTML 格式引用代码：</label>
-                            <input type="text" readonly value='<a href="https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide.html" target="_blank" title="TUN 虚拟网卡模式与系统代理深度科普 - 椰汁网络日志">TUN 虚拟网卡模式与系统代理深度科普</a>' onclick="this.select()" style="width: 100%; padding: 0.5rem 0.8rem; font-size: 0.82rem; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: var(--primary); font-family: monospace;">
+                            <input type="text" readonly value='<a href="https://yzrztop.com/articles/tun-mode-vs-system-proxy-guide" target="_blank" title="TUN 虚拟网卡模式与系统代理深度科普 - 椰汁网络日志">TUN 虚拟网卡模式与系统代理深度科普</a>' onclick="this.select()" style="width: 100%; padding: 0.5rem 0.8rem; font-size: 0.82rem; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: var(--primary); font-family: monospace;">
                         </div>
                     </div>
                 </section>

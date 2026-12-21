@@ -2,922 +2,1575 @@
 <html lang="zh-CN">
 <head>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2026年稳定好用的机场推荐排行 - 椰汁网络日志</title>
-    <!-- Open Graph & Twitter Cards -->
+    <meta name="description" content="整理 23 家常见服务商的入门月付价格、流量额度、线路类型、协议兼容性、适用场景与局限说明，支持按线路类型与月付价格快速筛选对比。">
+    <meta name="keywords" content="机场排行榜, 稳定机场对比, IPLC专线, IEPL专线, 乌龟加速, 快狸机场, 极连云, 光年梯">
     <meta property="og:site_name" content="椰汁网络日志">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:title" content="2026年稳定好用的机场推荐排行 - 椰汁网络日志">
-    <meta property="og:description" content="椰汁网络日志2026年最新常用网络加速专线与中转机场硬核测评排行榜。基于晚高峰真实丢包率、网络抖动延迟、出口可用带宽以及套餐性价比等核心技术指标，对快狸、极连云、edgenova、二猫云、云图机场、速界等13大主流机场代理进行多维度综合实测与对比防坑指南，帮助您挑选不跑路、延迟低的优质主力订阅节点。">
+    <meta property="og:description" content="整理 23 家常见机场的套餐价格、流量额度、线路类型、支持协议与注意事项，方便横向对照。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://yzrztop.com/ranking">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="2026年稳定好用的机场推荐排行 - 椰汁网络日志">
-    <meta name="twitter:description" content="椰汁网络日志2026年最新常用网络加速专线与中转机场硬核测评排行榜。基于晚高峰真实丢包率、网络抖动延迟、出口可用带宽以及套餐性价比等核心技术指标，对快狸、极连云、edgenova、二猫云、云图机场、速界等13大主流机场代理进行多维度综合实测与对比防坑指南，帮助您挑选不跑路、延迟低的优质主力订阅节点。">
     <link rel="canonical" href="https://yzrztop.com/ranking">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <meta name="description" content="椰汁网络日志2026年最新常用网络加速专线与中转机场硬核测评排行榜。基于晚高峰真实丢包率、网络抖动延迟、出口可用带宽以及套餐性价比等核心技术指标，对快狸、极连云、edgenova、二猫云、云图机场、速界等13大主流机场代理进行多维度综合实测与对比防坑指南，帮助您挑选不跑路、延迟低的优质主力订阅节点。">
-    <meta name="keywords" content="机场排行榜, 机场稳定排名, 低延迟机场推荐, 机场性价比对比">
-    <meta name="geo.region" content="CN" />
-    <meta name="geo.placename" content="China" />
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* 独立排行榜样式 */
-        .ranking-container {
-            background: transparent;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-            border: none;
-            padding: 0;
-            box-shadow: none;
-            margin-bottom: 3.5rem;
-        }
-
-        .sort-bar {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .sort-label {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            font-weight: 600;
-        }
-
-        .sort-btn {
-            background: rgba(255, 255, 255, 0.6);
-            border: 1px solid var(--border-color);
-            padding: 0.5rem 1.25rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border-radius: 6px;
-            cursor: pointer;
-            color: var(--text-secondary);
-            transition: var(--transition-fast);
-        }
-
-        .sort-btn:hover {
-            color: var(--primary);
-            border-color: var(--primary);
-            background: rgba(0, 150, 199, 0.03);
-        }
-
-        .sort-btn.active {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #ffffff;
-            border: none;
-            box-shadow: 0 4px 12px rgba(0, 150, 199, 0.25);
-        }
-
-        /* 赛博卡片微调与角标设计 */
-        .card {
-            position: relative;
-            padding-top: 2.75rem !important;
-        }
-
-        .rank-badge-ribbon {
-            position: absolute;
-            top: 0;
-            left: 0;
-            padding: 0.4rem 1rem;
-            font-size: 0.85rem;
-            font-weight: 800;
-            border-bottom-right-radius: 12px;
-            font-family: var(--font-tech);
-            color: #ffffff;
-            z-index: 10;
-            letter-spacing: 0.5px;
-            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.08);
-        }
-
-        .rank-badge-ribbon.rank-1 {
-            background: linear-gradient(135deg, #ffd700, #ffa500);
-            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-            box-shadow: 0 2px 8px rgba(255, 165, 0, 0.3);
-        }
-
-        .rank-badge-ribbon.rank-2 {
-            background: linear-gradient(135deg, #c0c0c0, #8a8a8a);
-            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-            box-shadow: 0 2px 8px rgba(169, 169, 169, 0.3);
-        }
-
-        .rank-badge-ribbon.rank-3 {
-            background: linear-gradient(135deg, #cd7f32, #8b4513);
-            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-            box-shadow: 0 2px 8px rgba(139, 69, 19, 0.3);
-        }
-
-        /* 移动端与多端响应式紧凑左侧广告盒 */
-        @media (max-width: 900px) {
-            .ranking-main-flex {
-                flex-direction: column !important;
-            }
-            .ads-compact-left-box {
-                width: 100% !important;
-                position: static !important;
-                margin-bottom: 1rem;
-            }
-        }
-
-        .ads-mini-card {
-            display: block;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
-            border-radius: 8px;
-            padding: 0.55rem 0.65rem;
-            margin-bottom: 0.5rem;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .ads-mini-card:last-child {
-            margin-bottom: 0;
-        }
-
-        .ads-mini-card:hover {
-            border-color: var(--primary);
-            background: rgba(0, 150, 199, 0.06);
-            transform: translateY(-1px);
-        }
-
-        .ads-mini-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0.2rem;
-        }
-
-        .ads-mini-num {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            font-size: 0.6rem;
-            font-weight: 800;
-            color: #fff;
-        }
-
-        .num-1 { background: linear-gradient(135deg, #ffd700, #ffa500); }
-        .num-2 { background: linear-gradient(135deg, #00f2fe, #4facfe); }
-        .num-3 { background: linear-gradient(135deg, #10b981, #059669); }
-
-        .ads-mini-name {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .ads-mini-price {
-            font-size: 0.7rem;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .ads-mini-desc {
-            font-size: 0.68rem;
-            color: var(--text-muted);
-            line-height: 1.3;
-            margin-bottom: 0.2rem;
-        }
-
-        .ads-mini-link {
-            font-size: 0.68rem;
-            font-weight: 600;
-            color: var(--primary);
-            text-align: right;
-        }
-
-        /* 页面布局微调：主视口扩大，让中间双列卡片向两边延伸 */
-        .layout-wrapper {
-            max-width: 1640px !important;
-            padding: 0 1rem !important;
-            gap: 1.5rem !important;
-        }
-
-        /* 强制中间机场列表一行展示 2 个卡片，间距调优 */
-        .card-list {
-            display: grid !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 1.5rem !important;
-        }
-
-        @media (max-width: 900px) {
-            .card-list {
-                grid-template-columns: 1fr !important;
-            }
-        }
-    </style>
-    <!-- JSON-LD Structured Data for SEO & GEO -->
     <script type="application/ld+json">
 {
-    "@context":  "https://schema.org",
-    "@graph":  [
-                   {
-                       "url":  "https://yzrztop.com/ranking",
-                       "description":  "椰汁网络日志2026年最新常用网络加速专线与中转机场硬核测评排行榜。基于晚高峰真实丢包率、网络抖动延迟、出口可用带宽以及套餐性价比等核心技术指标，对快狸、极连云、edgenova、二猫云、云图机场、速界等13大主流机场代理进行多维度综合实测与对比防坑指南，帮助您挑选不跑路、延迟低的优质主力订阅。",
-                       "@type":  "WebSite",
-                       "name":  "椰汁网络日志",
-                       "inLanguage":  "zh-CN",
-                       "@id":  "https://yzrztop.com/ranking#website"
-                   }
-               ]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://yzrztop.com/ranking#webpage",
+      "url": "https://yzrztop.com/ranking",
+      "name": "2026年稳定好用的机场推荐排行 - 椰汁网络日志",
+      "description": "整理 23 家常见服务商的入门月付价格、流量额度、线路类型、支持协议、设备与周期说明及使用限制，支持按线路类型与价格筛选。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://yzrztop.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "机场排行",
+          "item": "https://yzrztop.com/ranking"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "椰汁网络日志 23 家常见机场套餐横向对比清单",
+      "numberOfItems": 23,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "快狸机场（¥15/月起）",
+          "url": "https://yzrztop.com/articles/kuaili-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "极连云（¥18/月起）",
+          "url": "https://yzrztop.com/articles/jilianyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "光年梯（¥10/月起）",
+          "url": "https://yzrztop.com/articles/guangnian-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "乌龟加速（¥28.8/月起）",
+          "url": "https://yzrztop.com/articles/wugui-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "九云机场（¥6/月起）",
+          "url": "https://yzrztop.com/articles/jiuyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "鲤云（¥5/月起）",
+          "url": "https://yzrztop.com/articles/liyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "宝云（¥4/月起）",
+          "url": "https://yzrztop.com/articles/baoyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "EdgeNova 边缘节点（¥12/月起）",
+          "url": "https://yzrztop.com/articles/edgenova-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "云图机场（¥25/月起）",
+          "url": "https://yzrztop.com/articles/yuntu-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "速界机场（¥20/月起）",
+          "url": "https://yzrztop.com/articles/sujie-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "可信云（¥14/月起）",
+          "url": "https://yzrztop.com/articles/kexinyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "山水云（¥12/月起）",
+          "url": "https://yzrztop.com/articles/shanshuiyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "秒秒云（¥9/月起）",
+          "url": "https://yzrztop.com/articles/miaomiaoyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "锦云（¥6/月起）",
+          "url": "https://yzrztop.com/articles/jinyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "熊猫 Cloud（¥6/月起）",
+          "url": "https://yzrztop.com/articles/pandacloud-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "二猫云（¥20/月起）",
+          "url": "https://yzrztop.com/articles/ermaoyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "灵猫网络（¥25/月起）",
+          "url": "https://yzrztop.com/articles/lingmao-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "无忧链接（¥6/月起）",
+          "url": "https://yzrztop.com/articles/wuyoulianjie-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "山海机场（¥15/月起）",
+          "url": "https://yzrztop.com/articles/shanhai-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "极速 Cloud（¥15/月起）",
+          "url": "https://yzrztop.com/articles/jisucloud-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "闪跃机场（¥15/月起）",
+          "url": "https://yzrztop.com/articles/flashleap-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "边界云加速器（¥18/月起）",
+          "url": "https://yzrztop.com/articles/bianjieyun-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "99吧（¥9.9/月起）",
+          "url": "https://yzrztop.com/articles/jiujiuba-review"
+        }
+      ]
+    }
+  ]
 }
     </script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 </head>
-<body>
+<body class="v7-theme">
 
-    <!-- 顶部导航栏 -->
-    <header class="header">
+    <header class="header v7-header">
         <nav class="nav-container">
             <a href="/" class="logo">
                 <span>椰汁网络日志</span><div class="logo-dot"></div>
             </a>
-            
-            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="menu-toggle" id="menu-toggle" aria-label="切换导航菜单">
+                <span></span><span></span><span></span>
             </button>
-            
-                                    <div class="nav-menu" id="nav-menu">
+            <div class="nav-menu" id="nav-menu">
                 <a href="/">网站首页</a>
+                <a href="articles/shadowrocket-guide">小火箭教程</a>
                 <a href="ranking" class="active">机场排行</a>
                 <a href="tutorial">小白教程</a>
                 <a href="articles">科学上网</a>
-                <a href="contact">商务合作</a>
                 <a href="share-guide">账号合租指南</a>
-                <a href="links">友情链接</a>
-            </div></nav>
+                <a href="contact">商务合作</a>
+                <a href="links">技术资源</a>
+            </div>
+        </nav>
     </header>
 
-    <!-- 标题区 -->
-    <section class="hero" style="padding-bottom: 2rem;">
-        <div class="hero-inner">
-            <h1>2026年常用机场<span>稳定推荐与测速排行</span></h1>
-            <p>基于网络连通率、日常使用丢包率及晚高峰真实测速，整理目前比较靠谱的机场节点排行榜。</p>
+    <section class="v7-page-hero">
+        <div class="v7-container">
+            <div class="v7-hero-kicker">23 家常见服务商横向对照 · 按编辑顺序整理</div>
+            <h1>2026 机场排行榜与套餐横向对比</h1>
+            <p class="v7-hero-lead">汇总 23 家常见网络加速服务商的入门价格、参考流量、线路类型、支持协议及使用注意事项，帮助您根据自身宽带与使用场景快速筛选。</p>
         </div>
     </section>
 
-    <!-- 主布局 (还原标准2栏) -->
-    <div class="layout-wrapper" style="margin-top: 1rem;">
-        <!-- 左侧主内容区 -->
-        <main class="main-content">
-            <div class="ranking-container">
-                <div class="ranking-main-flex" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+    <div class="v7-container v7-ranking-layout">
+        <aside class="v7-ranking-nav" aria-label="排行榜快速导航">
+            <div class="v7-panel">
+                <h2 class="v7-panel-title">快速筛选</h2>
+                <div class="v7-filter-group">
+                    <span class="v7-filter-label">线路类型</span>
+                    <div class="v7-chip-row" id="line-filters">
+                        <button type="button" class="v7-chip active" data-filter="all">全部 (23)</button>
+                        <button type="button" class="v7-chip" data-filter="dedicated">专线/优化</button>
+                        <button type="button" class="v7-chip" data-filter="transit">公网/BGP中转</button>
+                    </div>
+                </div>
+                <div class="v7-filter-group">
+                    <span class="v7-filter-label">排序方式</span>
+                    <div class="v7-chip-row" id="sort-controls">
+                        <button type="button" class="v7-chip active" data-sort="default">编辑顺序</button>
+                        <button type="button" class="v7-chip" data-sort="price-asc">价格从低到高</button>
+                        <button type="button" class="v7-chip" data-sort="price-desc">价格从高到低</button>
+                    </div>
+                </div>
+                <div class="v7-filter-group">
+                    <span class="v7-filter-label">品牌目录直达</span>
+                    <ul class="v7-toc-list">
+                        <li><a href="#card-kuaili"><span class="toc-idx">01</span> 快狸机场 <span class="toc-price">¥15</span></a></li>
+                        <li><a href="#card-jilianyun"><span class="toc-idx">02</span> 极连云 <span class="toc-price">¥18</span></a></li>
+                        <li><a href="#card-guangnian"><span class="toc-idx">03</span> 光年梯 <span class="toc-price">¥10</span></a></li>
+                        <li><a href="#card-wugui"><span class="toc-idx">04</span> 乌龟加速 <span class="toc-price">¥28.8</span></a></li>
+                        <li><a href="#card-jiuyun"><span class="toc-idx">05</span> 九云机场 <span class="toc-price">¥6</span></a></li>
+                        <li><a href="#card-liyun"><span class="toc-idx">06</span> 鲤云 <span class="toc-price">¥5</span></a></li>
+                        <li><a href="#card-baoyun"><span class="toc-idx">07</span> 宝云 <span class="toc-price">¥4</span></a></li>
+                        <li><a href="#card-edgenova"><span class="toc-idx">08</span> EdgeNova 边缘节点 <span class="toc-price">¥12</span></a></li>
+                        <li><a href="#card-yuntu"><span class="toc-idx">09</span> 云图机场 <span class="toc-price">¥25</span></a></li>
+                        <li><a href="#card-sujie"><span class="toc-idx">10</span> 速界机场 <span class="toc-price">¥20</span></a></li>
+                        <li><a href="#card-kexinyun"><span class="toc-idx">11</span> 可信云 <span class="toc-price">¥14</span></a></li>
+                        <li><a href="#card-shanshuiyun"><span class="toc-idx">12</span> 山水云 <span class="toc-price">¥12</span></a></li>
+                        <li><a href="#card-miaomiaoyun"><span class="toc-idx">13</span> 秒秒云 <span class="toc-price">¥9</span></a></li>
+                        <li><a href="#card-jinyun"><span class="toc-idx">14</span> 锦云 <span class="toc-price">¥6</span></a></li>
+                        <li><a href="#card-pandacloud"><span class="toc-idx">15</span> 熊猫 Cloud <span class="toc-price">¥6</span></a></li>
+                        <li><a href="#card-ermaoyun"><span class="toc-idx">16</span> 二猫云 <span class="toc-price">¥20</span></a></li>
+                        <li><a href="#card-lingmao"><span class="toc-idx">17</span> 灵猫网络 <span class="toc-price">¥25</span></a></li>
+                        <li><a href="#card-wuyoulianjie"><span class="toc-idx">18</span> 无忧链接 <span class="toc-price">¥6</span></a></li>
+                        <li><a href="#card-shanhai"><span class="toc-idx">19</span> 山海机场 <span class="toc-price">¥15</span></a></li>
+                        <li><a href="#card-jisucloud"><span class="toc-idx">20</span> 极速 Cloud <span class="toc-price">¥15</span></a></li>
+                        <li><a href="#card-flashleap"><span class="toc-idx">21</span> 闪跃机场 <span class="toc-price">¥15</span></a></li>
+                        <li><a href="#card-bianjieyun"><span class="toc-idx">22</span> 边界云加速器 <span class="toc-price">¥18</span></a></li>
+                        <li><a href="#card-jiujiuba"><span class="toc-idx">23</span> 99吧 <span class="toc-price">¥9.9</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="v7-panel">
+                <h2 class="v7-panel-title">优惠码备忘</h2>
+                <p class="v7-small-muted">优惠码整理自公开资料，具体折扣与有效期请以官网结算页核验为准。</p>
+                <div class="v7-coupon-list">
                     
-                    <!-- 左侧一小块紧凑广告推荐 -->
-                    <div class="ads-compact-left-box" style="width: 190px; flex-shrink: 0; position: sticky; top: 90px;">
-                        <div style="background: var(--bg-panel, rgba(15, 23, 42, 0.5)); backdrop-filter: blur(12px); border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08)); border-radius: 12px; padding: 0.75rem;">
-                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.6rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.06)); display: flex; align-items: center; gap: 0.3rem;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                广告推荐
+                        <div class="v7-coupon-row">
+                            <div>
+                                <div class="v7-coupon-brand">快狸机场</div>
+                                <div class="v7-coupon-note">下单请以官网结算页核验为准</div>
                             </div>
-
-                            <!-- 1. 快狸 -->
-                            <a href="https://yyo649929.kuailiaff.com/#/register?code=EjqxPHQZ" target="_blank" rel="nofollow sponsored noopener" class="ads-mini-card">
-                                <div class="ads-mini-top">
-                                    <div style="display: flex; align-items: center; gap: 0.3rem;">
-                                        <span class="ads-mini-num num-1">1</span>
-                                        <span class="ads-mini-name">快狸</span>
-                                    </div>
-                                    <span class="ads-mini-price">¥15/月</span>
+                            <button type="button" class="v7-coupon-btn" data-code="kl888" data-brand="快狸机场">
+                                <span>kl888</span>
+                            </button>
+                        </div>
+                        <div class="v7-coupon-row">
+                            <div>
+                                <div class="v7-coupon-brand">极连云</div>
+                                <div class="v7-coupon-note">下单请以官网结算页核验为准</div>
+                            </div>
+                            <button type="button" class="v7-coupon-btn" data-code="jly888" data-brand="极连云">
+                                <span>jly888</span>
+                            </button>
+                        </div>
+                        <div class="v7-coupon-row" data-coupon-cutoff-utc="2027-03-10T09:59:59Z" data-coupon-original-deadline="2027-03-10 23:59">
+                            <div class="coupon-noscript-box v7-coupon-noscript" style="width:100%;">
+                                <strong>乌龟加速</strong> 优惠码参考：<code>乌龟加速全新升级2027</code>（8.8折，每账号最多3次，原始标注 2027-03-10 23:59 截止，活动时区未注明，当前是否可用以官网结算页为准）。
+                            </div>
+                            <div class="coupon-active-box" style="display:none;width:100%;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                                <div>
+                                    <div class="v7-coupon-brand">乌龟加速</div>
+                                    <div class="v7-coupon-note">8.8折，每账号最多3次；原始标注 2027-03-10 23:59 截止（活动时区未注明，以结算页为准）</div>
                                 </div>
-                                <div class="ads-mini-desc">全 IEPL 专线 · 8K 秒开</div>
-                                <div class="ads-mini-link">直达官网 &rarr;</div>
-                            </a>
-
-                            <!-- 2. 光年梯 -->
-                            <a href="https://1579.gntaff.com/#/?code=PzvG9uPl" target="_blank" rel="nofollow sponsored noopener" class="ads-mini-card">
-                                <div class="ads-mini-top">
-                                    <div style="display: flex; align-items: center; gap: 0.3rem;">
-                                        <span class="ads-mini-num num-2">2</span>
-                                        <span class="ads-mini-name">光年梯</span>
-                                    </div>
-                                    <span class="ads-mini-price">¥10/月</span>
-                                </div>
-                                <div class="ads-mini-desc">老牌 BGP 多线 · 流量大</div>
-                                <div class="ads-mini-link">直达官网 &rarr;</div>
-                            </a>
-
-                            <!-- 3. 九云机场 -->
-                            <a href="https://jie.jiuyyq.com/#/register?code=e5M4mtXM" target="_blank" rel="nofollow sponsored noopener" class="ads-mini-card">
-                                <div class="ads-mini-top">
-                                    <div style="display: flex; align-items: center; gap: 0.3rem;">
-                                        <span class="ads-mini-num num-3">3</span>
-                                        <span class="ads-mini-name">九云机场</span>
-                                    </div>
-                                    <span class="ads-mini-price">¥6/月</span>
-                                </div>
-                                <div class="ads-mini-desc">6元超低门槛 · 稳健抗压</div>
-                                <div class="ads-mini-link">直达官网 &rarr;</div>
-                            </a>
+                                <button type="button" class="v7-coupon-btn" data-code="乌龟加速全新升级2027" data-brand="乌龟加速">
+                                    <span>乌龟加速全新升级2027</span>
+                                </button>
+                            </div>
+                            <div class="v7-coupon-expired" style="display:none;width:100%;">
+                                乌龟加速 8.8 折历史活动（原始标注 2027-03-10 23:59 截止，活动时区未注明）已超过本站前台保守停止推荐时间，当前价格请以官网结算页为准。
+                            </div>
                         </div>
-                    </div>
-
-                    <!-- 右侧排行榜主体 -->
-                    <div style="flex: 1; min-width: 0;">
-                        <!-- 排序导航栏 -->
-                        <div class="sort-bar">
-                            <span class="sort-label">排序维度：</span>
-                            <button class="sort-btn active" onclick="sortRank('default')">推荐排行</button>
-                            <button class="sort-btn" onclick="sortRank('price-asc')">价格：低到高</button>
-                            <button class="sort-btn" onclick="sortRank('price-desc')">价格：高到低</button>
+                        <div class="v7-coupon-row">
+                            <div>
+                                <div class="v7-coupon-brand">EdgeNova 边缘节点</div>
+                                <div class="v7-coupon-note">下单请以官网结算页核验为准</div>
+                            </div>
+                            <button type="button" class="v7-coupon-btn" data-code="xk808" data-brand="EdgeNova 边缘节点">
+                                <span>xk808</span>
+                            </button>
                         </div>
-
-                        <!-- 排行列表 -->
-                        <div class="card-list" id="rank-list">
-                            <!-- JS 动态渲染 -->
+                        <div class="v7-coupon-row">
+                            <div>
+                                <div class="v7-coupon-brand">云图机场</div>
+                                <div class="v7-coupon-note">下单请以官网结算页核验为准</div>
+                            </div>
+                            <button type="button" class="v7-coupon-btn" data-code="yt88" data-brand="云图机场">
+                                <span>yt88</span>
+                            </button>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <!-- 右侧侧边栏 -->
-        <aside class="sidebar">
-            <div class="widget">
-                <h3 class="widget-title">📊 排行说明</h3>
-                <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">本排行根据加速服务的线路质量、实际晚高峰连通率、客服回复时效等综合维度进行主观评估筛选，仅收录当前最稳定好用的服务商：</p>
-                <ul style="list-style: none; font-size: 0.8rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem; padding-left: 0;">
-                    <li>• <strong>专线保障</strong>：收录服务商多采用 IEPL/IPLC 专线</li>
-                    <li>• <strong>高峰抗压</strong>：所有节点均通过晚高峰防拥堵实测</li>
-                    <li>• <strong>全场景解锁</strong>：支持流媒体与主流 AI 创作平台</li>
-                    <li>• <strong>月付防坑</strong>：推荐用户月付订阅以规避运营风险</li>
-                </ul>
-            </div>
-
-            <div class="widget">
-                <h3 class="widget-title">🛡️ 节点排障指南</h3>
-                <ul class="widget-links">
-                    <li><a href="articles/ip-purity-guide-2026" style="color: var(--primary); font-weight: 600;">IP 纯净度怎么看：ChatGPT 报异常与 Netflix 解锁排查</a></li>
-                    <li><a href="articles/shadowrocket-node-timeout-config-invalid-slow-2026">Shadowrocket 节点全部超时与配置排障</a></li>
-                    <li><a href="articles/protocols-comparison">Shadowsocks / Hysteria 2 协议性能对比</a></li>
-                </ul>
-            </div>
-            
-            <div class="widget cooperation-widget">
-                <h4>💼 申请加入排行</h4>
-                <p>若您是加速服务运营方，希望对您的连接性能进行测速并展示在排行榜中？</p>
-                <a href="contact" class="btn btn-glow btn-sm" style="width: 100%; justify-content: center; padding: 0.5rem;">
-                    商务对接
-                </a>
-            </div>
-
-            <!-- 侧边栏专属优惠码排行板块 -->
-            <div class="widget promo-sidebar-widget">
-                <div class="widget-header-flex" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem;">
-                    <h3 class="widget-title" style="margin-bottom: 0; display: flex; align-items: center; gap: 0.4rem;">
-                        <span>🎁</span> 独家专属优惠码
-                    </h3>
-                    <span style="font-size: 0.7rem; color: var(--primary); background: rgba(0, 150, 199, 0.08); border: 1px solid rgba(0, 150, 199, 0.2); padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 600;">点击复制</span>
-                </div>
-                <div class="sidebar-promo-list" style="display: flex; flex-direction: column; gap: 0.65rem;">
-                    <div class="sidebar-promo-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.8rem; background: var(--bg-hover, rgba(0, 0, 0, 0.02)); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08)); border-radius: 8px;">
-                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
-                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">⚡ edgenova</span>
-                            <span style="font-size: 0.72rem; color: var(--text-secondary);">边缘节点全场 8 折</span>
+                        <div class="v7-coupon-row">
+                            <div>
+                                <div class="v7-coupon-brand">速界机场</div>
+                                <div class="v7-coupon-note">下单请以官网结算页核验为准</div>
+                            </div>
+                            <button type="button" class="v7-coupon-btn" data-code="sujie888" data-brand="速界机场">
+                                <span>sujie888</span>
+                            </button>
                         </div>
-                        <button class="promo-copy-btn" onclick="copyPromoCode('xk808', 'edgenova')" style="background: rgba(0, 150, 199, 0.08); border: 1px dashed var(--primary, #0096c7); color: var(--primary, #0096c7); font-family: var(--font-tech, monospace); font-weight: 800; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; transition: all 0.2s ease;">
-                            <span>xk808</span>
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        </button>
-                    </div>
-
-                    <div class="sidebar-promo-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.8rem; background: var(--bg-hover, rgba(0, 0, 0, 0.02)); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08)); border-radius: 8px;">
-                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
-                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">🐱 快狸机场</span>
-                            <span style="font-size: 0.72rem; color: var(--text-secondary);">IEPL 专线特惠</span>
+                        <div class="v7-coupon-row">
+                            <div>
+                                <div class="v7-coupon-brand">无忧链接</div>
+                                <div class="v7-coupon-note">下单请以官网结算页核验为准</div>
+                            </div>
+                            <button type="button" class="v7-coupon-btn" data-code="wuyou666" data-brand="无忧链接">
+                                <span>wuyou666</span>
+                            </button>
                         </div>
-                        <button class="promo-copy-btn" onclick="copyPromoCode('kl888', '快狸机场')" style="background: rgba(0, 150, 199, 0.08); border: 1px dashed var(--primary, #0096c7); color: var(--primary, #0096c7); font-family: var(--font-tech, monospace); font-weight: 800; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; transition: all 0.2s ease;">
-                            <span>kl888</span>
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        </button>
-                    </div>
-
-                    <div class="sidebar-promo-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.8rem; background: var(--bg-hover, rgba(0, 0, 0, 0.02)); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08)); border-radius: 8px;">
-                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
-                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">🚀 速界机场</span>
-                            <span style="font-size: 0.72rem; color: var(--text-secondary);">Hysteria2 爆速专线</span>
-                        </div>
-                        <button class="promo-copy-btn" onclick="copyPromoCode('sujie888', '速界机场')" style="background: rgba(0, 150, 199, 0.08); border: 1px dashed var(--primary, #0096c7); color: var(--primary, #0096c7); font-family: var(--font-tech, monospace); font-weight: 800; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; transition: all 0.2s ease;">
-                            <span>sujie888</span>
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        </button>
-                    </div>
-
-                    <div class="sidebar-promo-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.8rem; background: var(--bg-hover, rgba(0, 0, 0, 0.02)); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08)); border-radius: 8px;">
-                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
-                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">🔗 极连云</span>
-                            <span style="font-size: 0.72rem; color: var(--text-secondary);">BGP 多线高性价比</span>
-                        </div>
-                        <button class="promo-copy-btn" onclick="copyPromoCode('jly888', '极连云')" style="background: rgba(0, 150, 199, 0.08); border: 1px dashed var(--primary, #0096c7); color: var(--primary, #0096c7); font-family: var(--font-tech, monospace); font-weight: 800; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; transition: all 0.2s ease;">
-                            <span>jly888</span>
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        </button>
-                    </div>
-
-                    <div class="sidebar-promo-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.8rem; background: var(--bg-hover, rgba(0, 0, 0, 0.02)); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08)); border-radius: 8px;">
-                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
-                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">☁️ 云图机场</span>
-                            <span style="font-size: 0.72rem; color: var(--text-secondary);">新用户首购折扣</span>
-                        </div>
-                        <button class="promo-copy-btn" onclick="copyPromoCode('yt88', '云图机场')" style="background: rgba(0, 150, 199, 0.08); border: 1px dashed var(--primary, #0096c7); color: var(--primary, #0096c7); font-family: var(--font-tech, monospace); font-weight: 800; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; transition: all 0.2s ease;">
-                            <span>yt88</span>
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        </button>
-                    </div>
-
-                    <div class="sidebar-promo-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.8rem; background: var(--bg-hover, rgba(0, 0, 0, 0.02)); border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08)); border-radius: 8px;">
-                        <div style="display: flex; flex-direction: column; gap: 0.15rem;">
-                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">⚡ 闪跃机场</span>
-                            <span style="font-size: 0.72rem; color: var(--text-secondary);">极速月付体验</span>
-                        </div>
-                        <button class="promo-copy-btn" onclick="copyPromoCode('kuaili', '闪跃机场')" style="background: rgba(0, 150, 199, 0.08); border: 1px dashed var(--primary, #0096c7); color: var(--primary, #0096c7); font-family: var(--font-tech, monospace); font-weight: 800; font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; transition: all 0.2s ease;">
-                            <span>kuaili</span>
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        </button>
-                    </div>
                 </div>
             </div>
         </aside>
+
+        <main class="v7-ranking-main">
+            <div class="v7-disclosure-banner" role="note">
+                <strong>商业推广说明与通用风险提示：</strong>本页包含第三方联盟推广链接，通过链接注册或购买可能为本站带来佣金，但不会增加您的实际支出。列表编号仅为编辑整理顺序，非官方销量或速度排名；所有价格、流量倍率、退款条款及流媒体/AI 解锁状态均可能随商家调整而变化，请以下单前官网实时公示为准，建议新用户首次选择月付试用。
+            </div>
+
+            <div class="v7-rank-grid" id="rank-list">
+
+                <article class="v7-rank-card" id="card-kuaili" data-order="1" data-price="15" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge v7-rank-top">#1</span>
+                            <div>
+                                <h2 class="v7-brand-name">快狸机场</h2>
+                                <div class="v7-brand-sub">线路：企业级 IEPL 物理专线</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">15</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">100 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 季付 / 年付（以官网为准）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">VLESS / AnyTLS / Trojan</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">未公开硬性上限（以官网实时规则为准） · Clash Verge Rev / Shadowrocket / Sing-box</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>对晚高峰稳定性与低抖动有较高要求的日常办公/跨境用户（主力节点标称 1x 倍率，具体以节点标注为准）</p>
+                        <p><strong>特点说明：</strong>主打企业级专线与新一代VLESS协议，防封锁与连通率表现极其出色。对于流媒体解锁及海外办公有高要求的用户首选。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>起步价高于 5–10 元入门中转档位，且不提供免费试用，适合确定有高频需求的用户先月付验证。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-06</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/kuaili-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://yyo649929.kuailiaff.com/#/register?code=EjqxPHQZ" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-jilianyun" data-order="2" data-price="18" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge v7-rank-top">#2</span>
+                            <div>
+                                <h2 class="v7-brand-name">极连云</h2>
+                                <div class="v7-brand-sub">线路：IPLC 物理专线</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">18</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">100 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 多周期套餐</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Trojan / VMess</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>对晚高峰稳定性与低抖动有较高要求的日常办公/跨境用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>专线直达，抗封锁和晚高峰抗压性能极强，几乎无延迟抖动。适合对稳定性和游戏延迟有苛刻要求的高端用户。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>18元/月起定价偏中高端，小预算轻度用户可能觉得性价比不如低价中转档位。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-06</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/jilianyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://haozevpn02.jlyvipaff.com/#/?code=PeduYWnr" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-guangnian" data-order="3" data-price="10" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge v7-rank-top">#3</span>
+                            <div>
+                                <h2 class="v7-brand-name">光年梯</h2>
+                                <div class="v7-brand-sub">线路：BGP 多线中转优化</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">10</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">150 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 多周期套餐</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / Trojan</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以套餐档位说明为准 · Clash Verge Rev / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（部分热门地区节点可能存在倍率差异）</p>
+                        <p><strong>特点说明：</strong>老牌加速服务，以稳定运营与极佳的性价比著称。中转线路在晚高峰表现依然稳健，是日常追剧与轻度办公的性价比之选。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>属于公网 BGP 中转架构，晚高峰极端拥堵时段延迟稳定性略逊于纯物理专线。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-06</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/guangnian-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://1579.gntaff.com/#/?code=PzvG9uPl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-wugui" data-order="4" data-price="28.8" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#4</span>
+                            <div>
+                                <h2 class="v7-brand-name">乌龟加速</h2>
+                                <div class="v7-brand-sub">线路：三网双程各自优化中转（电信CTG+移动CMIN2+联通9929/10099）+ 动态家宽</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">28.8</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">200 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">Mini 28.8元/200G(月付) · Pro 65.8元/500G(月付) · Max 98.8元/800G(月付) · 企业商务版 378元/3500G(周期性，具体周期待确认，不纳入月付对比)</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / Trojan / VLESS</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网最新套餐说明为准 · 专属多端客户端（Win/Android/iOS/软路由）/ 主流订阅客户端</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>需要三网各自优化线路、动态家宽解锁流媒体/AI 以及专属多端客户端的用户（具体节点倍率以客户端下发为准）</p>
+                        <p><strong>特点说明：</strong>电信 CTG、移动 CMIN2、联通 9929/10099 三网双程各自优化中转并配备多地动态家宽，支持 Windows/Android/iOS/软路由专属多端客户端，主流流媒体与 AI 场景可用度高。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>入门月付 28.8 元/200GB 起步门槛高于平价公网中转档位，建议按自身宽带环境先月付实测；8.8 折优惠码每账号限用 3 次。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-12-21</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/wugui-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://wgjsq.org/#/login?code=nWYnAbLF" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-jiuyun" data-order="5" data-price="6" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#5</span>
+                            <div>
+                                <h2 class="v7-brand-name">九云机场</h2>
+                                <div class="v7-brand-sub">线路：BGP 多线中转 + 部分专线优化</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">6</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">150 GB/月（周期套餐按月重置；不限时套餐用完为止）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 年付 / 一次性不限时（99元300G）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / Trojan</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以套餐档位说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>对晚高峰稳定性与低抖动有较高要求的日常办公/跨境用户（不同线路倍率以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>九云机场主打较高性价比与高稳定性，门槛低至6元/月150G（招财版），主力聚财版9元300G，并提供99元300G不限时鸿运版及99元/年特惠年付套餐。线路稳健、出海流畅，极为适合预算敏感型用户与保底备用。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>低价入门档位用户基数大，晚高峰热门香港/日本节点可能存在带宽争抢。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-09-15</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/jiuyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://jie.jiuyyq.com/#/register?code=e5M4mtXM" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-liyun" data-order="6" data-price="5" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#6</span>
+                            <div>
+                                <h2 class="v7-brand-name">鲤云</h2>
+                                <div class="v7-brand-sub">线路：BGP 多线中转隧道</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">5</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">100 GB/月（周期套餐按月重置；不限时套餐用完为止）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 季付 / 年付 / 不限时（59元200G）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / VMess</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网套餐说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（节点倍率以订阅下发为准）</p>
+                        <p><strong>特点说明：</strong>鲤云（鲤云.com）主打高性价比与丰富多元的套餐模式。5元100G小鲤套餐极具吸引力，同时提供16元季付128G、96元年付256G特惠及59元不限时200G包。节点线路覆盖全面，支持高画质流媒体播放表现较好（视本地网络环境）与多平台AI解锁。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>以传统协议和中转线路为主，对最新 VLESS-Reality 协议的覆盖度待核验。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-09-19</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/liyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://ly888.liydl.com:8888/#/register?code=JbdpSKp7" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-baoyun" data-order="7" data-price="4" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#7</span>
+                            <div>
+                                <h2 class="v7-brand-name">宝云</h2>
+                                <div class="v7-brand-sub">线路：BGP 中转 + 专线优化</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">4</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">200 GB/月（周期套餐按月重置；买断包用完为止）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 季付 / 不限时买断（29元100G起）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / VMess</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网套餐说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>对晚高峰稳定性与低抖动有较高要求的日常办公/跨境用户（具体倍率以节点列表为准）</p>
+                        <p><strong>特点说明：</strong>宝云（宝云.com）主打极低门槛与无负担套餐结构。月付4元/200G福宝版、8元/500G财宝版，19元/500G季付特惠，更提供29元100G起的不限期传家宝买断系列。流量花在刀刃上，非常适合轻度用户与预算有限的学生党。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>超低价档位主打轻度浏览与备用，重度 4K 视频或低抖动外服游戏建议实测后再续费。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-09-16</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/baoyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://141.11.77.85:8888/#/register?code=VW9FcakF" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-edgenova" data-order="8" data-price="12" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#8</span>
+                            <div>
+                                <h2 class="v7-brand-name">EdgeNova 边缘节点</h2>
+                                <div class="v7-brand-sub">线路：Anycast 智能边缘中转</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">12</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">100 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 多周期套餐</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Trojan / VMess</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">支持多终端，具体上限以官网为准 · Clash Verge Rev / Shadowrocket / Sing-box</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>采用智能边缘中转技术，能够根据用户所在的地理位置智能分配最快中转点。延迟低，价格适中，非常稳定。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>小众地区节点数量较少，部分流媒体与 AI 解锁依赖上游落地维护状态。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-06</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/edgenova-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://everett7623.edgenovaaff.cc/#/register?code=tT3McfnN" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-yuntu" data-order="9" data-price="25" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#9</span>
+                            <div>
+                                <h2 class="v7-brand-name">云图机场</h2>
+                                <div class="v7-brand-sub">线路：BGP 多线中继 + 专线中转</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">25</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">150（评测页）/ 200（综合页，待复核）（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付（岚图/梦图/星图三档）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Trojan / Shadowsocks</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">按套餐档位区分 · Clash Verge Rev / Shadowrocket / Surfboard</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（评测页历史记录标称 1x 倍率）</p>
+                        <p><strong>特点说明：</strong>新晋黑马，提供高性价比的隧道中转服务，节点解锁表现良好，支持 Netflix、Disney+及 ChatGPT。适合日常娱乐、追剧与办公小白使用。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>站内历史资料存在冲突（2026-08-05 曾改名改价，套餐表记录 ¥25/150GB，综合页曾记 200GB），下单前务必核对官网实时套餐。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-08-05</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/yuntu-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://vip.ytjcok.org/#/register?code=Av0K1D4P" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-sujie" data-order="10" data-price="20" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#10</span>
+                            <div>
+                                <h2 class="v7-brand-name">速界机场</h2>
+                                <div class="v7-brand-sub">线路：IPLC 专线</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">20</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">150 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 多周期套餐</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Hysteria2 / Trojan</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash Verge Rev (Mihomo) / Sing-box / Shadowrocket</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>对晚高峰稳定性与低抖动有较高要求的日常办公/跨境用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>率先支持 Hysteria 2 下一代协议，结合顶级专线，拥有较高带宽传输表现和抗干扰能力，突破各种极端封锁环境。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>Hysteria2 依赖 UDP 传输，部分地区宽带晚高峰若遇运营商 UDP QoS 限速需切换至 Trojan 节点。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-06</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/sujie-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://lqy001.speedworldaff.com/#/?code=ysM6ozIh" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-kexinyun" data-order="11" data-price="14" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#11</span>
+                            <div>
+                                <h2 class="v7-brand-name">可信云</h2>
+                                <div class="v7-brand-sub">线路：纯中转优化线路</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">14</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">120 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 多周期套餐</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">VMess / Trojan</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">历史资料标称支持多设备并发 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>线路稳定且数据传输安全程度高。支持多设备同时在线，不限速度上限。适合多设备家庭以及看重稳定性的用户使用。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>未配备 IPLC/IEPL 物理内网专线，特殊时期公网波动抗压弱于纯专线方案。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-06</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/kexinyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://yp76688.kosingaff.com/#/register?code=KJxZyDig" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-shanshuiyun" data-order="12" data-price="12" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#12</span>
+                            <div>
+                                <h2 class="v7-brand-name">山水云</h2>
+                                <div class="v7-brand-sub">线路：BGP 多线优化中转</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">12</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">100 GB/月（周期套餐按月重置；不限时套餐用完为止）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 季付 / 年付 / 不限时（99元100G）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / VMess</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>山水云（山水云.com）以琴、棋、书典雅命名套餐，提供12元100G起步月付、36元季付/88元年付轻量套餐及99元不限时100G备用包。BGP优化中转线路抗压强，晚高峰表现平稳，满足多样化用网场景。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>不限时包单价相对偏高（¥99/100G），仅适合作为低频应急备用而非主力大流量消耗。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-09-19</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/shanshuiyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://k.yqhyym.com/#/register?code=9zcDmoMN" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-miaomiaoyun" data-order="13" data-price="9" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#13</span>
+                            <div>
+                                <h2 class="v7-brand-name">秒秒云</h2>
+                                <div class="v7-brand-sub">线路：极速中转优化通道</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">9</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">128 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 季付 / 不限时（59元包）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Trojan / VMess</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>秒秒云（秒秒云.com）主打极速连通与快速响应，套餐以探花（9元128G）、榜眼（15元256G）、状元（29元512G）划分，并附带18元季付特惠与59元不限时包。中转专线优化，YouTube 4K与ChatGPT秒开体验上佳。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>新晋平价中转服务，长期跨年运营历史较短，不建议直接购入长周期大额年付。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-09-19</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/miaomiaoyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://m3.mouhiojl.com/#/register?code=JF1wQpdl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-jinyun" data-order="14" data-price="6" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#14</span>
+                            <div>
+                                <h2 class="v7-brand-name">锦云</h2>
+                                <div class="v7-brand-sub">线路：BGP 节点中转</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">6</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">50 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付（6元50G起）/ 季付 / 不限时</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / Trojan</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>锦云（锦云111.com）门槛极低，6元50G体验版、9元100G日常版、16元200G办公版精准覆盖不同用量需求。配合18元季付与99元不限时100G方案，线路节点纯净稳定，适合办公人群与备用节点补充。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>6元入门档仅含 50GB 流量，仅够文字查阅与轻度网页浏览，追剧易迅速用尽。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-09-19</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/jinyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://jybdw1.wanhlj.com:8888/#/register?code=JgBEyQvJ" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-pandacloud" data-order="15" data-price="6" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#15</span>
+                            <div>
+                                <h2 class="v7-brand-name">熊猫 Cloud</h2>
+                                <div class="v7-brand-sub">线路：大带宽公网隧道中转</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">6</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">300 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付（6元300G起）/ 不限时（66元600G）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / VMess</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（大流量低价档位需关注高峰时段实际可用速率）</p>
+                        <p><strong>特点说明：</strong>熊猫cloud（熊猫导航.com）主打超级海量流量，6元即可享300GB、10元600GB、15元1200GB，更有66元不限时600G方案。高带宽中转保障晚高峰流媒体高画质流媒体播放表现较好（视本地网络环境）与大文件高速下载。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>超低单价海量流量模式在晚高峰更易受共享带宽拥挤影响，适合下载党而非低延迟联机。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-09-19</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/pandacloud-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://cl888.cailudl.com:9999/#/register?code=GZVQJi34" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-ermaoyun" data-order="16" data-price="20" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#16</span>
+                            <div>
+                                <h2 class="v7-brand-name">二猫云</h2>
+                                <div class="v7-brand-sub">线路：全 IEPL 专线</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">20</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">130（评测页）/ 100（综合页，待复核）（周期套餐按月重置；不限时永久有效）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付（白猫20元）/ 年付小包（89元）/ 不限时（99元100G）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / Trojan</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">历史资料标称不限设备数量 · 自研客户端 / Clash / Shadowrocket / Sing-box</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>对晚高峰稳定性与低抖动有较高要求的日常办公/跨境用户（历史资料标称 1x 真实倍率）</p>
+                        <p><strong>特点说明：</strong>二猫云全线采用全 IEPL 专线，单节点最高峰值达 2.5Gbps。具备较高低延迟与无感解锁能力，支持多设备无限制并发。提供月付、大流量年付及 99 元 100G 永久不限时套餐，极为适合作为主力加速与长期备用。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>站内历史资料存在冲突（2026-08-12 评测页记录白猫 ¥20/月 130GB，综合页曾简记 100GB），购买前请核对官网实时套餐。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-08-12</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/ermaoyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://vip.ermaoaff.com/#/?code=Yq2zJR8A" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-lingmao" data-order="17" data-price="25" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#17</span>
+                            <div>
+                                <h2 class="v7-brand-name">灵猫网络</h2>
+                                <div class="v7-brand-sub">线路：全 IPLC 专线</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">25</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">150 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 季付 / 年付</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Trojan / VMess / Shadowsocks</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">历史资料标称不限客户端数量 · Clash / Shadowrocket / Stash / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>对晚高峰稳定性与低抖动有较高要求的日常办公/跨境用户（历史资料标称 1x 倍率）</p>
+                        <p><strong>特点说明：</strong>主打全 IPLC 专线与原生 IP，最高可用带宽 1000Mbps，节点默认 1 倍率计算。公开资料标注支持主流流媒体与AI平台解锁（实际可用性随节点变动） Netflix、Hulu、HBO、Disney+ 及 ChatGPT、Gemini、TikTok，不限客户端数量，支持月付/季付/年付灵活订阅。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>25元/月起步门槛相对较高，且近期未重新做独立实测，建议先月付核验。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-08-13</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/lingmao-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://kuaili080.civetaff.com/#/?code=54RWQult" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-wuyoulianjie" data-order="18" data-price="6" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#18</span>
+                            <div>
+                                <h2 class="v7-brand-name">无忧链接</h2>
+                                <div class="v7-brand-sub">线路：IPLC 物理专线</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">6</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">50 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付（6元轻量档起）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">VLESS</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">历史资料标称不限设备数 · Sing-box / Clash Verge Rev (Mihomo) / Shadowrocket</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>对晚高峰稳定性与低抖动有较高要求的日常办公/跨境用户（历史资料标称无倍率）</p>
+                        <p><strong>特点说明：</strong>配置 IPLC 物理专线与新 Vless 协议，海外团队运营支持全天客服。公开资料标注支持主流流媒体与AI平台解锁（实际可用性随节点变动） ChatGPT、Gemini 等 AI 平台及 TikTok、Netflix 等海外流媒体。无倍率不限速不限设备，提供低至 6 元/月轻量套餐，专线稳定高效。特惠码 wuyou666 享 6.8 折。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>纯 VLESS 新协议要求使用较新客户端内核（旧版 Clash for Windows 无法解析）。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-10-19</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/wuyoulianjie-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://wep01.worryfreeaff.com/#/?code=30yg9KJh" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-shanhai" data-order="19" data-price="15" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#19</span>
+                            <div>
+                                <h2 class="v7-brand-name">山海机场</h2>
+                                <div class="v7-brand-sub">线路：隧道公网中转</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">15</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">120 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 多周期套餐</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Trojan / VMess</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>性价比较高的中转机场，节点分布广泛。虽然在极高峰期可能有轻微波动，但日常追剧以及日常跨境科研较为能够轻松胜任。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>公网中转在晚高峰或节假日大流量时段存在一定速率波动，且欧美冷门地区覆盖有限。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-15</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/shanhai-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://shanhai.sbs/#/register?code=qVTbPfWP" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-jisucloud" data-order="20" data-price="15" data-line="dedicated">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#20</span>
+                            <div>
+                                <h2 class="v7-brand-name">极速 Cloud</h2>
+                                <div class="v7-brand-sub">线路：三网精品优化专线（CN2 GIA / AS9929 / CMIN2）</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">15</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">100 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 多周期套餐</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">VLESS</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash Verge Rev / Shadowrocket / Sing-box</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>对晚高峰稳定性与低抖动有较高要求的日常办公/跨境用户（部分原生住宅/精品落地节点倍率可能高于普通节点）</p>
+                        <p><strong>特点说明：</strong>采用DMIT、Gomami、NEBURST等顶级服务商的高质量三网优化专线（CN2GIA/AS9929/CMIN2），晚高峰体验丝滑。上线了专门的原生节点，对跨境电商、TikTok运营及高强度AI解锁极其友好。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>公网优化线路虽比普通直连稳定，但在跨国海底光缆维护期间仍可能受公网路由绕行影响。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-28</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/jisucloud-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://august.jsjc456789.com" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-flashleap" data-order="21" data-price="15" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#21</span>
+                            <div>
+                                <h2 class="v7-brand-name">闪跃机场</h2>
+                                <div class="v7-brand-sub">线路：高速公网隧道中转</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">15</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">100 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 多周期套餐</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Trojan / VMess / Shadowsocks</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>闪跃机场（Flashleap）主打高速稳定的公网中转线路，针对晚高峰大流量网络进行了深度分流设计。节点解锁表现良好，性价比突出，适合预算有限但追求高带宽与低延迟的用户。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>历史资料采集于 2026-07-17 较早；原侧边栏优惠码存在品牌冲突（误标 kuaili），当前已暂停展示待核验。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-17</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/flashleap-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://jielun0227.flashleapaff.com/#/?code=uyTPETiU" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-bianjieyun" data-order="22" data-price="18" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#22</span>
+                            <div>
+                                <h2 class="v7-brand-name">边界云加速器</h2>
+                                <div class="v7-brand-sub">线路：智能接入 BGP 中转</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">18</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">120 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付 / 多周期套餐</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">VMess / Shadowsocks</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>提供多条智能接入中转线路，抗封锁性能优异。客户端全适配，节点支持负载均衡，能够自动切换可用节点以保障网络的连通率。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>18元/月定价处于中转偏高区间，同价位下与部分专线档位直接竞争，且缺乏 VLESS-Reality 协议说明。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-15</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/bianjieyun-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://www.lvpn.cc/r/6UQDZT" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="v7-rank-card" id="card-jiujiuba" data-order="23" data-price="9.9" data-line="transit">
+                    <div class="v7-card-head">
+                        <div class="v7-card-id">
+                            <span class="v7-rank-badge">#23</span>
+                            <div>
+                                <h2 class="v7-brand-name">99吧</h2>
+                                <div class="v7-brand-sub">线路：直连 + 公网隧道双层优化</div>
+                            </div>
+                        </div>
+                        <div class="v7-price-box">
+                            <span class="v7-price-cur">¥</span><span class="v7-price-num">9.9</span><span class="v7-price-unit">/月起</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-specs-grid">
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">参考流量与重置</span>
+                            <span class="v7-spec-v">100 GB/月（按月重置）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">付款周期</span>
+                            <span class="v7-spec-v">月付（9.9元起步）</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">支持协议</span>
+                            <span class="v7-spec-v">Shadowsocks / Trojan</span>
+                        </div>
+                        <div class="v7-spec">
+                            <span class="v7-spec-k">设备与客户端</span>
+                            <span class="v7-spec-v">以官网说明为准 · Clash / Shadowrocket / v2rayN</span>
+                        </div>
+                    </div>
+
+                    <div class="v7-eval-block">
+                        <p><strong>适用场景：</strong>预算敏感、追求高性价比流量的轻度浏览与日常娱乐用户（以客户端节点列表为准）</p>
+                        <p><strong>特点说明：</strong>起步价极其低廉的入门机场，仅需几元即可上手体验。适合流量消耗极大、预算较紧的尝鲜小白，基础出海浏览的首选。</p>
+                        <p class="v7-limit-text"><strong>需注意的不足：</strong>混合直连+隧道架构，晚高峰稳定性与海外流媒体/AI 解锁成功率不及中高端专线，仅适合入门尝鲜。</p>
+                    </div>
+
+                    <div class="v7-card-foot">
+                        <span class="v7-verified-date">资料采集：2026-07-15</span>
+                        <div class="v7-card-actions">
+                            <a href="./articles/jiujiuba-review" class="v7-btn-secondary">阅读独立评测</a>
+                            <a href="https://99vpn.bar/#/register?code=Uni7IOJh" target="_blank" rel="sponsored nofollow noopener noreferrer" class="v7-btn-primary">前往官网</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <section class="v7-panel v7-method-box">
+                <h2>延伸阅读与教程</h2>
+                <ul class="v7-inline-links">
+                    <li><a href="articles/shadowrocket-guide">Shadowrocket (小火箭) 下载与配置教程</a></li>
+                    <li><a href="articles/2026-airport-ranking">年度深度选购与避坑指南</a></li>
+                    <li><a href="articles/iplc-iepl-transit">IPLC / IEPL 专线与普通中转线路区别</a></li>
+                    <li><a href="articles/prevent-running">如何降低机场跑路风险与月付策略</a></li>
+                    <li><a href="tutorial">全平台客户端安装与订阅导入教程</a></li>
+                </ul>
+            </section>
+        </main>
     </div>
 
-    <!-- 页脚 -->
-    <footer class="footer">
+    <footer class="footer v7-footer">
         <div class="footer-inner">
             <div class="footer-brand">
                 <a href="/" class="logo">
                     <span>椰汁网络日志</span><div class="logo-dot"></div>
                 </a>
-                <p>致力于提供2026年最新、最客观的代理服务与机场推荐，普及网络协议常识，帮助用户安全无障碍地浏览全球互联网资源。</p>
+                <p>聚焦小火箭与 Clash 客户端配置、节点排障与常见套餐对比的长期中文技术博客。</p>
             </div>
-                <div class="footer-nav-col">
-                    <h4>客户端下载</h4>
-                    <a href="tutorial#windows">Clash Verge (Win)</a>
-                    <a href="tutorial#macos">Clash Verge (Mac)</a>
-                    <a href="tutorial#android">Clash for Android</a>
-                </div>
-                <div class="footer-nav-col">
-                    <h4>支持与合作</h4>
-<a href="contact">商务对接</a>
-                    <a href="mailto:jielun0227@gmail.com">故障申诉</a>
-                </div>
+            <div class="footer-nav-col">
+                <h4>核心栏目</h4>
+                <a href="/">网站首页</a>
+                <a href="articles/shadowrocket-guide">小火箭教程</a>
+                <a href="ranking">机场排行榜</a>
+                <a href="tutorial">客户端教程</a>
+            </div>
+            <div class="footer-nav-col">
+                <h4>实用指南</h4>
+                <a href="articles/2026-airport-ranking">年度选购避坑</a>
+                <a href="articles/clash-verge-guide">Clash Verge 配置</a>
+                <a href="articles/airport-node-timeout-troubleshooting-2026">节点超时排障</a>
+            </div>
+            <div class="footer-nav-col">
+                <h4>站点信息</h4>
+                <a href="share-guide">账号合租指南</a>
+                <a href="links">技术资源</a>
+                <a href="contact">商务合作与勘误</a>
             </div>
         </div>
         <div class="footer-copyright">
-            <p>&copy; 2026 椰汁网络日志. All Rights Reserved. 推荐节点仅限用于正规跨境科研与外贸办公。</p>
-            <div class="footer-tech-info">
-                CORE STATUS: <span>ONLINE</span> | CRYPTO: <span>SHA-256</span>
-            </div>
+            <p>&copy; 2026 椰汁网络日志 (yzrztop.com). All Rights Reserved.</p>
         </div>
     </footer>
 
-    <!-- 脚本 -->
-    <script src="js/canvas-bg.js"></script>
     <script>
-        // 排行榜静态数据库
-                const rankData = [
-            {
-                rank: 1,
-                id: "kuaili",
-                name: "快狸",
-                price: 15,
-                type: "dedicated",
-                protocolLabel: "IEPL 专线 / VLESS 协议",
-                lineType: "企业级 IEPL 物理专线",
-                unlocks: "静态住宅 IP / 0 丢包 / 完美风控",
-                regions: "香港、台湾、日本、新加坡、美国、英国等",
-                slogan: "👑 2026 强力推荐，全专线极致稳定性保障",
-                editorNote: "主打企业级专线与新一代VLESS协议，防封锁与连通率表现极其出色。对于流媒体解锁及海外办公有高要求的用户首选。",
-                affLink: "https://yyo649929.kuailiaff.com/#/register?code=EjqxPHQZ",
-                reviewLink: "./articles/kuaili-review"
-            },
-            {
-                rank: 2,
-                id: "guangnian",
-                name: "光年梯",
-                price: 10,
-                type: "transit",
-                protocolLabel: "Shadowsocks / Trojan",
-                lineType: "BGP 多线中转优化",
-                unlocks: "流媒体完美解锁 / 大流量",
-                regions: "全场景 40+ 地区支持",
-                slogan: "🚀 资深老牌服务，超高性价比大流量",
-                editorNote: "老牌加速服务，以稳定运营与极佳的性价比著称。中转线路在晚高峰表现依然稳健，是日常追剧与轻度办公的性价比之选。",
-                affLink: "https://1579.gntaff.com/#/?code=PzvG9uPl",
-                reviewLink: "./articles/guangnian-review"
-            },
-            {
-                rank: 3,
-                id: "jiuyun",
-                name: "九云机场",
-                price: 6,
-                type: "dedicated",
-                protocolLabel: "Shadowsocks / Trojan",
-                lineType: "BGP 多线优化中转 + 专线",
-                unlocks: "4K/8K流媒体与全平台AI解锁",
-                regions: "香港、台湾、日本、新加坡、美国等",
-                slogan: "☁️ 极致高性价比，6元超低门槛，硬核抗压实用之选",
-                editorNote: "九云机场主打极致性价比与高稳定性，门槛低至6元/月150G（招财版），主力聚财版9元300G，并提供99元300G不限时鸿运版及99元/年特惠年付套餐。线路稳健、出海流畅，极为适合预算敏感型用户与保底备用。",
-                affLink: "https://jie.jiuyyq.com/#/register?code=e5M4mtXM",
-                reviewLink: "./articles/jiuyun-review"
-            },
-            {
-                rank: 4,
-                id: "liyun",
-                name: "鲤云",
-                price: 5,
-                type: "transit",
-                protocolLabel: "Shadowsocks / V2ray",
-                lineType: "BGP 多线优化中转隧道",
-                unlocks: "4K/8K流媒体与全平台AI解锁",
-                regions: "香港、台湾、日本、新加坡、美国等",
-                slogan: "🐟 低至5元/月100G，多节点高速中转与不限时特惠",
-                editorNote: "鲤云（鲤云.com）主打高性价比与丰富多元的套餐模式。5元100G小鲤套餐极具吸引力，同时提供16元季付128G、96元年付256G特惠及59元不限时200G包。节点线路覆盖全面，支持4K秒开与多平台AI解锁。",
-                affLink: "https://ly888.liydl.com:8888/#/register?code=JbdpSKp7",
-                reviewLink: "./articles/liyun-review"
-            },
-            {
-                rank: 5,
-                id: "baoyun",
-                name: "宝云",
-                price: 4,
-                type: "dedicated",
-                protocolLabel: "Shadowsocks / V2ray",
-                lineType: "BGP 高速中转 + 专线优化",
-                unlocks: "拒绝月租刺客 / 不限期买断",
-                regions: "香港、台湾、日本、新加坡、美国等",
-                slogan: "☁️ 拒绝月租刺客，低至4元/月200G，轻办公与学生党首选",
-                editorNote: "宝云（宝云.com）主打极低门槛与无负担套餐结构。月付4元/200G福宝版、8元/500G财宝版，19元/500G季付特惠，更提供29元100G起的不限期传家宝买断系列。流量花在刀刃上，非常适合轻度用户与预算有限的学生党。",
-                affLink: "https://141.11.77.85:8888/#/register?code=VW9FcakF",
-                reviewLink: "./articles/baoyun-review"
-            },
-            {
-                rank: 6,
-                id: "edgenova",
-                name: "edgenova边缘节点",
-                price: 12,
-                type: "transit",
-                protocolLabel: "Trojan / Vmess",
-                lineType: "Anycast 智能节点中转",
-                unlocks: "全平台多终端兼容",
-                regions: "覆盖亚太及欧美核心节点",
-                slogan: "📡 兼顾性价比与稳定性的优质专线",
-                editorNote: "采用智能边缘中转技术，能够根据用户所在的地理位置智能分配最快中转点。延迟低，价格适中，非常稳定。",
-                affLink: "https://everett7623.edgenovaaff.cc/#/register?code=tT3McfnN",
-                reviewLink: "./articles/edgenova-review"
-            },
-            {
-                rank: 7,
-                id: "yuntu",
-                name: "云图机场",
-                price: 25,
-                type: "transit",
-                protocolLabel: "Trojan / Shadowsocks",
-                lineType: "BGP 多线中继 + 专线中转",
-                unlocks: "常规流媒体与AI平台全解",
-                regions: "香港、日本、新加坡、美国等",
-                slogan: "☁️ 新晋黑马，高性价比多入口 BGP 隧道中转",
-                editorNote: "新晋黑马，提供高性价比的隧道中转服务，节点解锁表现良好，支持 Netflix、Disney+及 ChatGPT。适合日常娱乐、追剧与办公小白使用。",
-                affLink: "https://vip.ytjcok.org/#/register?code=Av0K1D4P",
-                reviewLink: "./articles/yuntu-review"
-            },
-            {
-                rank: 8,
-                id: "sujie",
-                name: "速界",
-                price: 20,
-                type: "dedicated",
-                protocolLabel: "Hysteria 2 / Trojan",
-                lineType: "IPLC 顶级专线 + Hysteria 2",
-                unlocks: "抗封锁能力满分",
-                regions: "晚高峰万兆带宽直达",
-                slogan: "🔥 为极致速度与连通率而生",
-                editorNote: "率先支持 Hysteria 2 下一代协议，结合顶级专线，拥有无与伦比的爆速体验和抗干扰能力，突破各种极端封锁环境。",
-                affLink: "https://lqy001.speedworldaff.com/#/?code=ysM6ozIh",
-                reviewLink: "./articles/sujie-review"
-            },
-            {
-                rank: 9,
-                id: "jilianyun",
-                name: "极连云",
-                price: 18,
-                type: "dedicated",
-                protocolLabel: "Trojan / V2ray",
-                lineType: "IPLC 专线",
-                unlocks: "晚高峰 0 丢包 / 4K秒开",
-                regions: "全球 30+ 节点覆盖",
-                slogan: "⚡ 定位中高端，极致稳定与极速响应",
-                editorNote: "专线直达，抗封锁和晚高峰抗压性能极强，几乎无延迟抖动。适合对稳定性和游戏延迟有苛刻要求的高端用户。",
-                affLink: "https://haozevpn02.jlyvipaff.com/#/?code=PeduYWnr",
-                reviewLink: "./articles/jilianyun-review"
-            },
-            {
-                rank: 10,
-                id: "kexinyun",
-                name: "可信云",
-                price: 14,
-                type: "transit",
-                protocolLabel: "Vmess / Trojan",
-                lineType: "纯中转优化线路",
-                unlocks: "主流平台及网页极速加载",
-                regions: "多端并发不限速",
-                slogan: "🛡️ 主打安全可信赖，多端流畅并发",
-                editorNote: "线路稳定且数据传输安全程度高。支持多设备同时在线，不限速度上限。适合多设备家庭以及看重稳定性的用户使用。",
-                affLink: "https://yp76688.kosingaff.com/#/register?code=KJxZyDig",
-                reviewLink: "./articles/kexinyun-review"
-            },
-            {
-                rank: 11,
-                id: "shanshuiyun",
-                name: "山水云",
-                price: 12,
-                type: "transit",
-                protocolLabel: "Shadowsocks / V2ray",
-                lineType: "BGP 多线优化中转",
-                unlocks: "琴棋书优雅套餐 / 多阶轻量包",
-                regions: "香港、台湾、日本、新加坡、美国等",
-                slogan: "⛰️ 雅致命名与多元资费，琴棋书画高连通中转加速",
-                editorNote: "山水云（山水云.com）以琴、棋、书典雅命名套餐，提供12元100G起步月付、36元季付/88元年付轻量套餐及99元不限时100G备用包。BGP优化中转线路抗压强，晚高峰表现平稳，满足多样化用网场景。",
-                affLink: "https://k.yqhyym.com/#/register?code=9zcDmoMN",
-                reviewLink: "./articles/shanshuiyun-review"
-            },
-            {
-                rank: 12,
-                id: "miaomiaoyun",
-                name: "秒秒云",
-                price: 9,
-                type: "transit",
-                protocolLabel: "Trojan / Vmess",
-                lineType: "极速中转优化通道",
-                unlocks: "探花榜眼状元资费 / 秒开响应",
-                regions: "常用 30+ 优质出口节点",
-                slogan: "⚡ 秒速连通不卡顿，探花榜眼状元高性价比极速体验",
-                editorNote: "秒秒云（秒秒云.com）主打极速连通与快速响应，套餐以探花（9元128G）、榜眼（15元256G）、状元（29元512G）划分，并附带18元季付特惠与59元不限时包。中转专线优化，YouTube 4K与ChatGPT秒开体验上佳。",
-                affLink: "https://m3.mouhiojl.com/#/register?code=JF1wQpdl",
-                reviewLink: "./articles/miaomiaoyun-review"
-            },
-            {
-                rank: 13,
-                id: "jinyun",
-                name: "锦云",
-                price: 6,
-                type: "transit",
-                protocolLabel: "Shadowsocks / Trojan",
-                lineType: "纯净 BGP 节点中转",
-                unlocks: "6元体验版 / 轻度办公优选",
-                regions: "香港、日本、新加坡、美国",
-                slogan: "🌸 6元亲民体验，针对办公与日常追剧的优质平价加速器",
-                editorNote: "锦云（锦云111.com）门槛极低，6元50G体验版、9元100G日常版、16元200G办公版精准覆盖不同用量需求。配合18元季付与99元不限时100G方案，线路节点纯净稳定，适合办公人群与备用节点补充。",
-                affLink: "https://jybdw1.wanhlj.com:8888/#/register?code=JgBEyQvJ",
-                reviewLink: "./articles/jinyun-review"
-            },
-            {
-                rank: 14,
-                id: "pandacloud",
-                name: "熊猫cloud",
-                price: 6,
-                type: "transit",
-                protocolLabel: "Shadowsocks / V2ray",
-                lineType: "超大带宽公网隧道中转",
-                unlocks: "6元300G巨量配额 / 追剧大户首选",
-                regions: "覆盖亚太及欧美核心网络节点",
-                slogan: "🐼 6元300G海量流量管饱，追剧大户与下载党极致性价比选择",
-                editorNote: "熊猫cloud（熊猫导航.com）主打超级海量流量，6元即可享300GB、10元600GB、15元1200GB，更有66元不限时600G方案。高带宽中转保障晚高峰流媒体4K秒开与大文件高速下载。",
-                affLink: "https://cl888.cailudl.com:9999/#/register?code=GZVQJi34",
-                reviewLink: "./articles/pandacloud-review"
-            },
-            {
-                rank: 15,
-                id: "ermaoyun",
-                name: "二猫云",
-                price: 20,
-                type: "dedicated",
-                protocolLabel: "Shadowsocks / Trojan",
-                lineType: "全 IEPL 专线 (2.5Gbps)",
-                unlocks: "流媒体 / AI 全面解锁",
-                regions: "香港×20、台湾×5、日本×10、新加坡×10、美国×10",
-                slogan: "🐱 全专线高速稳定性保障，100G不限时/年付超省",
-                editorNote: "二猫云全线采用全 IEPL 专线，单节点最高峰值达 2.5Gbps。具备极致低延迟与无感解锁能力，支持多设备无限制并发。提供月付、大流量年付及 99 元 100G 永久不限时套餐，极为适合作为主力加速与长期备用。",
-                affLink: "https://vip.ermaoaff.com/#/?code=Yq2zJR8A",
-                reviewLink: "./articles/ermaoyun-review"
-            },
-            {
-                rank: 16,
-                id: "lingmao",
-                name: "灵猫网络",
-                price: 25,
-                type: "dedicated",
-                protocolLabel: "Clash / Shadowrocket / Stash / v2ray",
-                lineType: "全 IPLC 专线 (1000Mbps)",
-                unlocks: "原生 IP / 流媒体 & AI 平台全解锁",
-                regions: "常用地区 1 倍率节点覆盖",
-                slogan: "🐱 全 IPLC 专线 + 原生 IP，多周期灵活套餐",
-                editorNote: "主打全 IPLC 专线与原生 IP，最高可用带宽 1000Mbps，节点默认 1 倍率计算。完美解锁 Netflix、Hulu、HBO、Disney+ 及 ChatGPT、Gemini、TikTok，不限客户端数量，支持月付/季付/年付灵活订阅。",
-                affLink: "https://kuaili080.civetaff.com/#/?code=54RWQult",
-                reviewLink: "./articles/lingmao-review"
-            },
-            {
-                rank: 17,
-                id: "wuyoulianjie",
-                name: "无忧链接",
-                price: 6,
-                type: "dedicated",
-                protocolLabel: "新 Vless 协议 / Sing-box / Clash",
-                lineType: "IPLC 物理专线",
-                unlocks: "ChatGPT / Gemini / TikTok / Netflix 全解",
-                regions: "港台新日美、东南亚小众及欧美国家",
-                slogan: "🚀 IPLC 专线 + 新 Vless 协议，海外团队全天在线客服",
-                editorNote: "配置 IPLC 物理专线与新 Vless 协议，海外团队运营支持全天客服。完美解锁 ChatGPT、Gemini 等 AI 平台及 TikTok、Netflix 等海外流媒体。无倍率不限速不限设备，提供低至 6 元/月轻量套餐，专线稳定高效。特惠码 wuyou666 享 6.8 折。",
-                affLink: "https://wep01.worryfreeaff.com/#/?code=30yg9KJh",
-                reviewLink: "./articles/wuyoulianjie-review"
-            },
-            {
-                rank: 18,
-                id: "shanhai",
-                name: "山海机场",
-                price: 15,
-                type: "transit",
-                protocolLabel: "Trojan / Vmess",
-                lineType: "隧道公网中转",
-                unlocks: "高性价比，多线路冗余",
-                regions: "支持港澳台及东南亚热门地区",
-                slogan: "🏔️ 海纳百川，性价比突出的主流中转",
-                editorNote: "性价比较高的中转机场，节点分布广泛。虽然在极高峰期可能有轻微波动，但日常追剧以及日常跨境科研绝对能够轻松胜任。",
-                affLink: "https://shanhai.sbs/#/register?code=qVTbPfWP",
-                reviewLink: "./articles/shanhai-review"
-            },
-            {
-                rank: 19,
-                id: "jisucloud",
-                name: "极速Cloud",
-                price: 15,
-                type: "dedicated",
-                protocolLabel: "VLESS 协议",
-                lineType: "三网精品优化专线",
-                unlocks: "常规流媒体与AI平台全解",
-                regions: "香港、日本、新加坡、美国、台湾等27+国家/地区",
-                slogan: "⚡ 顶级优化专线，原生IP助力TikTok与AI运营",
-                editorNote: "采用DMIT、Gomami、NEBURST等顶级服务商的高质量三网优化专线（CN2GIA/AS9929/CMIN2），晚高峰体验丝滑。上线了专门的原生节点，对跨境电商、TikTok运营及高强度AI解锁极其友好。",
-                affLink: "https://august.jsjc456789.com",
-                reviewLink: "./articles/jisucloud-review"
-            },
-            {
-                rank: 20,
-                id: "flashleap",
-                name: "闪跃机场",
-                price: 15,
-                type: "transit",
-                protocolLabel: "Trojan / Vmess / Shadowsocks",
-                lineType: "高速公网隧道中转",
-                unlocks: "常用流媒体与ChatGPT解锁",
-                regions: "亚太与欧美核心地区",
-                slogan: "⚡ 闪亮出海，极速跃迁的稳定新秀",
-                editorNote: "闪跃机场（Flashleap）主打高速稳定的公网中转线路，针对晚高峰大流量网络进行了深度分流设计。节点解锁表现良好，性价比突出，适合预算有限但追求高带宽与低延迟的用户。",
-                affLink: "https://jielun0227.flashleapaff.com/#/?code=uyTPETiU",
-                reviewLink: "./articles/flashleap-review"
-            },
-            {
-                rank: 21,
-                id: "bianjieyun",
-                name: "边界云加速器",
-                price: 18,
-                type: "transit",
-                protocolLabel: "Vmess / Shadowsocks",
-                lineType: "智能接入BGP中转",
-                unlocks: "多端兼容，稳定负载均衡",
-                regions: "亚洲核心及欧美主力节点",
-                slogan: "🌌 无界出海，主打稳定连通的高性价比",
-                editorNote: "提供多条智能接入中转线路，抗封锁性能优异。客户端全适配，节点支持负载均衡，能够自动切换可用节点以保障网络的连通率。",
-                affLink: "https://www.lvpn.cc/r/6UQDZT",
-                reviewLink: "./articles/bianjieyun-review"
-            },
-            {
-                rank: 22,
-                id: "jiujiuba",
-                name: "99吧",
-                price: 9.9,
-                type: "transit",
-                protocolLabel: "Shadowsocks / Trojan",
-                lineType: "直连+公网隧道双层优化",
-                unlocks: "极致超低门槛，入门级大流量",
-                regions: "常用主流亚太地区覆盖",
-                slogan: "🎈 极致门槛，超划算入门尝鲜之选",
-                editorNote: "起步价极其低廉的入门机场，仅需几元即可上手体验。适合流量消耗极大、预算较紧的尝鲜小白，基础出海浏览的首选。",
-                affLink: "https://99vpn.bar/#/register?code=Uni7IOJh",
-                reviewLink: "./articles/jiujiuba-review"
-            }
-        ];
- 
-        // 动态渲染列表
-        function renderRankList(data) {
-            const listContainer = document.getElementById('rank-list');
-            listContainer.innerHTML = data.map(item => `
-                <article class="card" id="card-${item.id}">
-                    <div class="rank-badge-ribbon rank-${item.rank <= 3 ? item.rank : 'other'}">
-                        No.${item.rank}
-                    </div>
-                    <div class="card-header">
-                        <div class="card-title-wrap">
-                            <div class="card-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            </div>
-                            <h3 class="card-title">${item.name}</h3>
-                        </div>
-                        <div class="card-price">
-                            <span class="price-currency">￥</span><span class="price-value">${item.price}</span><span class="price-period">/月起</span>
-                        </div>
-                    </div>
-                    
-                    <div class="card-slogan">
-                        <span>${item.slogan}</span>
-                    </div>
-                    
-                    <div class="specs-grid">
-                        <div class="spec-item">
-                            <span class="spec-label">底层协议</span>
-                            <div class="spec-value">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-                                ${item.protocolLabel}
-                            </div>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">线路类型</span>
-                            <div class="spec-value">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-                                ${item.lineType}
-                            </div>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">流媒体解锁</span>
-                            <div class="spec-value">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-                                ${item.unlocks}
-                            </div>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">节点覆盖</span>
-                            <div class="spec-value">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
-                                ${item.regions}
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="card-note">
-                        <div class="note-title">编辑评语</div>
-                        <div class="note-content">${item.editorNote}</div>
-                    </div>
-                    
-                    <div class="card-actions">
-                        <a href="${item.affLink}" target="_blank" rel="nofollow noopener noreferrer" class="btn btn-glow">
-                            获取优惠
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </a>
-                        <a href="${item.reviewLink}" class="btn btn-outline">阅读评测</a>
-                    </div>
-                </article>
-            `).join('');
+    (function () {
+        var list = document.getElementById('rank-list');
+        if (!list) return;
+        var cards = Array.prototype.slice.call(list.querySelectorAll('.v7-rank-card'));
+        var currentFilter = 'all';
+        var currentSort = 'default';
+
+        function applyView() {
+            var visible = cards.filter(function (c) {
+                return currentFilter === 'all' || c.getAttribute('data-line') === currentFilter;
+            });
+            visible.sort(function (a, b) {
+                if (currentSort === 'price-asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+                if (currentSort === 'price-desc') return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+                return parseInt(a.dataset.order, 10) - parseInt(b.dataset.order, 10);
+            });
+            cards.forEach(function (c) { c.style.display = 'none'; });
+            visible.forEach(function (c) {
+                c.style.display = '';
+                list.appendChild(c);
+            });
         }
 
-        // 排序处理器
-        function sortRank(criteria) {
-            // 切换按钮激活态
-            const btns = document.querySelectorAll('.sort-btn');
-            btns.forEach(btn => btn.classList.remove('active'));
-            event.currentTarget.classList.add('active');
- 
-            let sorted = [...rankData];
-            if (criteria === 'default') {
-                sorted.sort((a, b) => a.rank - b.rank);
-            } else if (criteria === 'price-asc') {
-                sorted.sort((a, b) => a.price - b.price);
-            } else if (criteria === 'price-desc') {
-                sorted.sort((a, b) => b.price - a.price);
-            }
- 
-            renderRankList(sorted);
-        }
-
-        // 初始装载
-        document.addEventListener('DOMContentLoaded', () => {
-            renderRankList(rankData);
+        document.querySelectorAll('#line-filters .v7-chip').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('#line-filters .v7-chip').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                applyView();
+            });
         });
+
+        document.querySelectorAll('#sort-controls .v7-chip').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('#sort-controls .v7-chip').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                currentSort = btn.getAttribute('data-sort');
+                applyView();
+            });
+        });
+
+        document.querySelectorAll('.v7-coupon-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var code = btn.getAttribute('data-code');
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(code).then(function () {
+                        var old = btn.textContent;
+                        btn.textContent = '已复制';
+                        setTimeout(function () { btn.textContent = old; }, 1500);
+                    });
+                }
+            });
+        });
+    })();
     </script>
     <script src="js/app.js"></script>
-
-
 </body>
 </html>
-

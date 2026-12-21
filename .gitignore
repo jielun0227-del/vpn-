@@ -17,3 +17,8 @@ task.md
 # Ignore locally captured third-party page
 page.html
 
+
+# Ignore local audit reports
+reports-v7/
+reports-v72/
+
